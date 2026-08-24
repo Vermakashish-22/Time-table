@@ -1,0 +1,540 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Timetable Management System</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+<div class="min-h-screen w-full grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- ================================================= -->
+    <!-- LEFT BLUE PANEL -->
+    <!-- ================================================= -->
+
+    <section
+        class="bg-[#294796] text-white
+               min-h-[420px] lg:min-h-screen
+               flex items-center justify-center
+               px-6 sm:px-10 lg:px-12 xl:px-16
+               py-10 lg:py-8"
+    >
+
+        <div class="w-full max-w-xl text-center">
+
+            <!-- COLLEGE LOGO -->
+            <div class="flex justify-center mb-5 lg:mb-6">
+
+                <div
+                    class="bg-white rounded-xl
+                           w-24 h-24 sm:w-28 sm:h-28
+                           flex items-center justify-center
+                           shadow-lg p-2"
+                >
+                    <img
+                        src="{% static 'images/college-logo2.png' %}"
+                        alt="College Logo"
+                        class="w-full h-full object-contain"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- COLLEGE NAME -->
+            <h1
+                class="font-extrabold uppercase
+                       text-xl sm:text-2xl lg:text-2xl xl:text-3xl
+                       leading-tight
+                       tracking-wide"
+            >
+                APEEJAY INSTITUTE OF<br class="hidden sm:block">
+                MANAGEMENT<br class="hidden sm:block">
+                AND ENGINEERING TECHNICAL<br class="hidden sm:block">
+                CAMPUS
+            </h1>
+
+
+            <!-- ORANGE LINE -->
+            <div
+                class="w-16 sm:w-20 h-1
+                       bg-[#ff7518]
+                       mx-auto
+                       my-6"
+            ></div>
+
+
+            <!-- MAIN MESSAGE -->
+            <h2
+                class="font-extrabold
+                       text-4xl sm:text-5xl lg:text-4xl xl:text-5xl
+                       leading-tight"
+            >
+                Start scheduling
+                <br>
+                smartly
+            </h2>
+
+
+            <!-- SMALL WHITE LINE -->
+            <div
+                class="w-16 h-1
+                       bg-white/80
+                       mx-auto
+                       mt-5"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================= -->
+    <!-- RIGHT SIGNUP PANEL -->
+    <!-- ================================================= -->
+
+    <section
+        class="bg-white
+               min-h-screen
+               flex items-center justify-center
+               px-5 sm:px-8 lg:px-10 xl:px-14
+               py-8 lg:py-6"
+    >
+
+        <div class="w-full max-w-md">
+
+            <!-- HEADER -->
+
+            <div class="text-center mb-6">
+
+                <h2
+                    class="text-3xl sm:text-4xl
+                           font-extrabold
+                           text-[#ff7518]"
+                >
+                    Create your account
+                </h2>
+
+                <p class="mt-2 text-sm text-gray-600">
+
+                    Already have an account?
+
+                    <a
+                        href="{% url 'login' %}"
+                        class="text-[#294796] font-semibold hover:underline"
+                    >
+                        Log in
+                    </a>
+
+                </p>
+
+            </div>
+
+            {% if error %}
+
+    <div class="mb-5
+                rounded-xl
+                border border-red-200
+                bg-red-50
+                px-4 py-3
+                text-sm text-red-700">
+
+        <div class="flex items-start gap-3">
+
+            <span class="font-bold text-lg">!</span>
+
+            <span>
+                {{ error }}
+            </span>
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+            <!-- FORM -->
+
+            <form method="POST" class="space-y-4">
+
+                {% csrf_token %}
+
+
+                <!-- FULL NAME -->
+
+                <div>
+
+                    <label
+                        for="full_name"
+                        class="block text-[11px]
+                               font-semibold
+                               tracking-widest
+                               text-gray-600
+                               uppercase mb-1.5"
+                    >
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        required
+                        class="w-full h-11
+                               rounded-lg
+                               border border-gray-300
+                               px-3.5
+                               text-sm
+                               text-gray-800
+                               outline-none
+                               focus:border-[#294796]
+                               focus:ring-2
+                               focus:ring-[#294796]/10
+                               transition"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label
+                        for="email"
+                        class="block text-[11px]
+                               font-semibold
+                               tracking-widest
+                               text-gray-600
+                               uppercase mb-1.5"
+                    >
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                        class="w-full h-11
+                               rounded-lg
+                               border border-gray-300
+                               px-3.5
+                               text-sm
+                               outline-none
+                               focus:border-[#294796]
+                               focus:ring-2
+                               focus:ring-[#294796]/10
+                               transition"
+                    >
+
+                </div>
+
+
+                <!-- MOBILE NUMBER -->
+
+                <div>
+
+                    <label
+                        for="phone"
+                        class="block text-[11px]
+                               font-semibold
+                               tracking-widest
+                               text-gray-600
+                               uppercase mb-1.5"
+                    >
+                        Mobile Number
+                    </label>
+
+
+                    <div class="flex gap-2">
+
+                        <!-- COUNTRY CODE -->
+
+                        <div
+                            class="w-14 h-11
+                                   rounded-lg
+                                   border border-gray-300
+                                   flex items-center justify-center
+                                   text-sm text-gray-600
+                                   bg-gray-50"
+                        >
+                            +91
+                        </div>
+
+
+                        <!-- PHONE -->
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter mobile number"
+                            maxlength="10"
+                            required
+                            class="flex-1 h-11
+                                   rounded-lg
+                                   border border-gray-300
+                                   px-3.5
+                                   text-sm
+                                   outline-none
+                                   focus:border-[#294796]
+                                   focus:ring-2
+                                   focus:ring-[#294796]/10
+                                   transition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div>
+
+                    <label
+                        for="password"
+                        class="block text-[11px]
+                               font-semibold
+                               tracking-widest
+                               text-gray-600
+                               uppercase mb-1.5"
+                    >
+                        Password
+                    </label>
+
+                    <div class="relative">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            required
+                            class="w-full h-11
+                                   rounded-lg
+                                   border border-gray-300
+                                   px-3.5 pr-14
+                                   text-sm
+                                   outline-none
+                                   focus:border-[#294796]
+                                   focus:ring-2
+                                   focus:ring-[#294796]/10
+                                   transition"
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('password', this)"
+                            class="absolute right-3
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-xs
+                                   text-gray-500
+                                   hover:text-[#294796]"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div>
+
+                    <label
+                        for="confirm_password"
+                        class="block text-[11px]
+                               font-semibold
+                               tracking-widest
+                               text-gray-600
+                               uppercase mb-1.5"
+                    >
+                        Confirm Password
+                    </label>
+
+                    <div class="relative">
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            required
+                            class="w-full h-11
+                                   rounded-lg
+                                   border border-gray-300
+                                   px-3.5 pr-14
+                                   text-sm
+                                   outline-none
+                                   focus:border-[#294796]
+                                   focus:ring-2
+                                   focus:ring-[#294796]/10
+                                   transition"
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('confirm_password', this)"
+                            class="absolute right-3
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-xs
+                                   text-gray-500
+                                   hover:text-[#294796]"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+<!-- EMAIL VERIFICATION INFORMATION -->
+
+<div
+    class="rounded-lg
+           border border-orange-200
+           bg-orange-50
+           px-3.5 py-3"
+>
+
+    <div class="flex items-start gap-3">
+
+        <div
+            class="flex-shrink-0
+                   w-6 h-6
+                   rounded-full
+                   bg-[#ff7518]
+                   text-white
+                   flex items-center justify-center
+                   text-sm
+                   font-bold"
+        >
+            ✓
+        </div>
+
+        <div>
+
+            <h3
+                class="text-sm
+                       font-bold
+                       text-[#294796]"
+            >
+                Email verification
+            </h3>
+
+            <p
+                class="text-xs
+                       text-gray-600
+                       mt-1
+                       leading-relaxed"
+            >
+                A verification link will be sent to your
+                registered email address after you create
+                your account.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+                
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="submit"
+                    class="w-full
+                           h-11
+                           rounded-lg
+                           bg-[#ff7518]
+                           text-white
+                           text-sm
+                           font-bold
+                           shadow-md
+                           hover:bg-[#e8660d]
+                           active:scale-[0.99]
+                           transition"
+                >
+                    Create Account
+                </button>
+
+
+                <!-- FOOTER -->
+
+                <p
+                    class="text-center
+                           text-xs
+                           text-gray-500
+                           pt-1"
+                >
+                    Timetable Management System
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PASSWORD TOGGLE -->
+<!-- ================================================= -->
+
+<script>
+
+function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+        button.textContent = "Hide";
+
+    } else {
+
+        input.type = "password";
+        button.textContent = "Show";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

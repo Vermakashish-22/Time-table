@@ -1,0 +1,471 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Edit Teacher | Timetable Management System
+{% endblock %}
+
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto">
+
+    <!-- PAGE HEADER -->
+
+    <div class="mb-6">
+
+        <a
+            href="{% url 'teachers' %}"
+            class="inline-flex items-center gap-2 text-sm text-apeejay-blue hover:text-apeejay-darkBlue"
+        >
+            ← Back to Teachers
+        </a>
+
+        <h1
+            class="text-3xl font-bold text-apeejay-blue mt-4"
+        >
+            Edit Teacher
+        </h1>
+
+        <p class="text-slate-500 mt-1">
+            Update teacher information and teaching assignments.
+        </p>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- EDIT FORM -->
+    <!-- ================================================= -->
+
+    <form
+        method="POST"
+        action="{% url 'edit_teacher' teacher.id %}"
+        class="
+            bg-white
+            rounded-2xl
+            border
+            border-blue-100
+            shadow-sm
+            p-6
+            sm:p-8
+        "
+    >
+
+        {% csrf_token %}
+
+
+        <!-- BASIC INFORMATION -->
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+            <!-- NAME -->
+
+            <div>
+
+                <label
+                    class="block text-sm font-medium text-slate-700 mb-2"
+                >
+                    Teacher Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ teacher.name }}"
+                    required
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div>
+
+                <label
+                    class="block text-sm font-medium text-slate-700 mb-2"
+                >
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ teacher.email }}"
+                    required
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+
+            <!-- DESIGNATION -->
+
+            <div>
+
+                <label
+                    class="block text-sm font-medium text-slate-700 mb-2"
+                >
+                    Designation
+                </label>
+
+                <input
+                    type="text"
+                    name="designation"
+                    value="{{ teacher.designation }}"
+                    required
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+
+            <div>
+
+                <label
+                    for="department"
+                    class="block text-sm font-medium text-slate-700 mb-2"
+                >
+                    Department
+                    <span class="text-red-500">*</span>
+                </label>
+
+                <select
+                    id="department"
+                    name="department"
+                    required
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        bg-white
+                        text-slate-800
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+                    <option value="">
+                        Select Department
+                    </option>
+
+                    {% for department in departments %}
+
+                        <option
+                            value="{{ department.id }}"
+                            {% if teacher.department_id == department.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ department.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- CTI -->
+
+            <div>
+
+                <label
+                    class="block text-sm font-medium text-slate-700 mb-2"
+                >
+                    CTI Class
+                </label>
+
+                <select
+                    name="cti_class"
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        bg-white
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+                    <option value="">
+                        No CTI Assignment
+                    </option>
+
+                    {% for class in classes %}
+
+                        <option
+                            value="{{ class.id }}"
+                            {% if teacher.cti_class_id == class.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ class.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- SUBJECTS -->
+        <!-- ================================================= -->
+
+        <div class="mt-6">
+
+            <label
+                class="block text-sm font-medium text-slate-700 mb-2"
+            >
+                Subjects
+            </label>
+
+            <div
+                class="
+                    border
+                    border-slate-200
+                    rounded-lg
+                    p-4
+                    grid
+                    grid-cols-1
+                    sm:grid-cols-2
+                    gap-3
+                    max-h-52
+                    overflow-y-auto
+                "
+            >
+
+                {% for subject in subjects %}
+
+                    <label
+                        class="
+                            flex
+                            items-center
+                            gap-3
+                            cursor-pointer
+                            p-2
+                            rounded-lg
+                            hover:bg-blue-50
+                        "
+                    >
+
+                        <input
+                            type="checkbox"
+                            name="subjects"
+                            value="{{ subject.id }}"
+                            class="subject-checkbox accent-orange-500"
+                            {% if subject in teacher.subjects.all %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span class="text-sm text-slate-700">
+
+                            {{ subject.name }}
+
+                            <span class="text-slate-400">
+                                ({{ subject.code }})
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                {% empty %}
+
+                    <p class="text-sm text-slate-400">
+                        No subjects have been added yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- SAVE / CANCEL -->
+        <!-- ================================================= -->
+
+        <div
+            class="
+                flex
+                justify-end
+                gap-3
+                mt-8
+                pt-6
+                border-t
+                border-slate-100
+            "
+        >
+
+            <a
+                href="{% url 'teachers' %}"
+                class="
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    border
+                    border-slate-300
+                    text-slate-600
+                    text-sm
+                    font-medium
+                    hover:bg-slate-50
+                    transition
+                "
+            >
+                Cancel
+            </a>
+
+
+            <button
+                type="submit"
+                class="
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    bg-apeejay-orange
+                    text-white
+                    text-sm
+                    font-semibold
+                    hover:bg-orange-600
+                    transition
+                "
+            >
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <!-- ================================================= -->
+    <!-- DELETE SECTION -->
+    <!-- ================================================= -->
+
+    <div
+        class="
+            mt-6
+            bg-red-50
+            border
+            border-red-100
+            rounded-2xl
+            p-5
+            flex
+            flex-col
+            sm:flex-row
+            sm:items-center
+            sm:justify-between
+            gap-4
+        "
+    >
+
+        <div>
+
+            <h3
+                class="font-semibold text-red-700"
+            >
+                Delete Teacher
+            </h3>
+
+            <p
+                class="text-sm text-red-600/80 mt-1"
+            >
+                This action permanently removes this teacher from the system.
+            </p>
+
+        </div>
+
+
+        <!-- IMPORTANT:
+             This is a completely separate form.
+        -->
+
+        <form
+            method="POST"
+            action="{% url 'delete_teacher' teacher.id %}"
+            onsubmit="
+                return confirm(
+                    'Are you sure you want to delete {{ teacher.name|escapejs }}? This action cannot be undone.'
+                );
+            "
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    bg-red-600
+                    text-white
+                    text-sm
+                    font-semibold
+                    hover:bg-red-700
+                    transition
+                    whitespace-nowrap
+                "
+            >
+                Delete Teacher
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

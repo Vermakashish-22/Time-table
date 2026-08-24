@@ -1,0 +1,463 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Dashboard | Timetable Management System
+{% endblock %}
+
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto">
+
+
+    <!-- HEADER -->
+
+    <div class="flex flex-col sm:flex-row
+                sm:items-center
+                sm:justify-between
+                gap-4
+                mb-8">
+
+        <div>
+
+            <h1
+                class="text-3xl
+                       font-bold
+                       text-slate-900"
+            >
+                Dashboard
+            </h1>
+
+            <p class="mt-1 text-slate-500">
+
+                Welcome back,
+
+                <span class="font-medium text-slate-700">
+                    {{ request.user.full_name }}
+                </span>
+
+                👋
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="bg-white
+                border
+                border-blue-100
+                rounded-xl
+                px-4
+                py-3
+                shadow-sm"
+        >
+
+            <p class="text-xs text-slate-500">
+                Academic Session
+            </p>
+
+            <p class="font-semibold text-apeejay-blue">
+                {{ request.user.college.academic_session }}
+            </p>
+
+        </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STAT CARDS -->
+
+    <div
+        class="grid
+               grid-cols-1
+               sm:grid-cols-2
+               xl:grid-cols-3
+               gap-5
+               mb-8"
+    >
+
+
+        <!-- Teachers -->
+
+        <div
+            class="bg-white
+                rounded-2xl
+                border
+                border-blue-100
+                p-6
+                shadow-sm
+                hover:shadow-md
+                transition"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm text-slate-500">
+                        Total Teachers
+                    </p>
+
+                    <h2
+                        class="mt-2
+                               text-3xl
+                               font-bold
+                               text-slate-900"
+                    >
+                        {{ teacher_count }}
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="w-11
+                        h-11
+                        rounded-xl
+                        bg-blue-50
+                        flex
+                        items-center
+                        justify-center"
+                >
+
+                    <svg
+                        class="w-5 h-5 text-apeejay-blue"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"
+                        />
+
+                        <circle
+                            cx="9"
+                            cy="7"
+                            r="4"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Students -->
+
+        <div
+            class="bg-white
+                   rounded-2xl
+                   border
+                   border-slate-200
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   transition"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm text-slate-500">
+                        Total Students
+                    </p>
+
+                    <h2
+                        class="mt-2
+                               text-3xl
+                               font-bold
+                               text-slate-900"
+                    >
+                        {{ student_count }}
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="w-11
+                           h-11
+                           rounded-xl
+                           bg-orange-50
+                           flex
+                           items-center
+                           justify-center"
+                >
+
+                    <svg
+                        class="w-5 h-5 text-apeejay-orange"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 3L2 8l10 5 10-5-10-5z"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Timetables -->
+
+        <div
+            class="bg-white
+                   rounded-2xl
+                   border
+                   border-slate-200
+                   p-6
+                   shadow-sm
+                   hover:shadow-md
+                   transition"
+        >
+
+            <div class="flex items-center justify-between">
+
+                <div>
+
+                    <p class="text-sm text-slate-500">
+                        Timetables
+                    </p>
+
+                    <h2
+                        class="mt-2
+                               text-3xl
+                               font-bold
+                               text-slate-900"
+                    >
+                        {{ timetable_count }}
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="w-11
+                           h-11
+                           rounded-xl
+                           bg-blue-50
+                           flex
+                           items-center
+                           justify-center"
+                >
+
+                    <svg
+                        class="w-5 h-5 text-green-600"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M8 7V3m8 4V3M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MAIN CARDS -->
+
+    <div
+        class="grid
+               grid-cols-1
+               xl:grid-cols-2
+               gap-6"
+    >
+
+
+        <!-- TIMETABLE -->
+
+        <div
+            class="bg-blue-600
+                   rounded-2xl
+                   p-7
+                   text-white
+                   shadow-sm"
+        >
+
+            <p class="text-blue-100 text-sm">
+                Timetable Management
+            </p>
+
+
+            <h2
+                class="text-2xl
+                       font-bold
+                       mt-2"
+            >
+                Create & Manage Timetables
+            </h2>
+
+
+            <p
+                class="text-blue-100
+                       text-sm
+                       mt-3
+                       leading-6"
+            >
+                Generate and manage college timetables
+                based on teachers, students,
+                classrooms and scheduling constraints.
+            </p>
+
+
+            <a
+                href="{% url 'timetables' %}"
+                class="inline-flex
+                       items-center
+                       mt-6
+                       bg-white
+                       text-blue-600
+                       px-5
+                       py-2.5
+                       rounded-lg
+                       font-semibold
+                       text-sm
+                       hover:bg-blue-50
+                       transition"
+            >
+
+                Manage Timetables
+
+                <svg
+                    class="w-4 h-4 ml-2"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 5l7 7-7 7"
+                    />
+
+                </svg>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- PEOPLE -->
+
+        <div
+            class="bg-white
+                   border
+                   border-blue-100
+                   rounded-2xl
+                   p-7
+                   shadow-sm"
+        >
+
+            <p class="text-sm text-slate-500">
+                System Setup
+            </p>
+
+
+            <h2
+                class="text-2xl
+                       font-bold
+                       text-slate-900
+                       mt-2"
+            >
+                Manage People
+            </h2>
+
+
+            <p
+                class="text-slate-500
+                       text-sm
+                       mt-3
+                       leading-6"
+            >
+                Add and manage teachers and students
+                before generating your timetable.
+            </p>
+
+
+            <div
+                class="flex
+                       flex-wrap
+                       gap-3
+                       mt-6"
+            >
+
+                <a
+                    href="{% url 'teachers' %}"
+                    class="px-4
+                           py-2.5
+                           rounded-lg
+                           bg-slate-900
+                           text-white
+                           text-sm
+                           font-medium
+                           hover:bg-slate-800
+                           transition"
+                >
+                    Manage Teachers
+                </a>
+
+
+                <a
+                    href="{% url 'students' %}"
+                    class="px-4
+                           py-2.5
+                           rounded-lg
+                           border
+                           border-slate-300
+                           text-slate-700
+                           text-sm
+                           font-medium
+                           hover:bg-slate-50
+                           transition"
+                >
+                    Manage Students
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

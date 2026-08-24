@@ -1,0 +1,378 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Add Room | Timetable Management System
+{% endblock %}
+
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <div class="mb-6">
+
+        <a
+            href="{% url 'rooms' %}"
+            class="text-sm text-apeejay-blue hover:underline"
+        >
+            ← Back to Rooms
+        </a>
+
+        <h1 class="text-3xl font-bold text-apeejay-blue mt-4">
+            Add Room
+        </h1>
+
+        <p class="text-slate-500 mt-1">
+            Add a classroom to the timetable system.
+        </p>
+
+    </div>
+
+
+    <form
+        method="POST"
+        class="
+            bg-white
+            rounded-2xl
+            border
+            border-blue-100
+            shadow-sm
+            p-6 sm:p-8
+        "
+    >
+
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+            <div>
+
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                    Room Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder="Room 101"
+                    class="
+                        w-full px-4 py-3 rounded-lg border border-slate-200
+                        outline-none focus:border-apeejay-blue
+                        focus:ring-2 focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                    Capacity
+                </label>
+
+                <input
+                    type="number"
+                    name="capacity"
+                    min="0"
+                    value="0"
+                    required
+                    class="
+                        w-full px-4 py-3 rounded-lg border border-slate-200
+                        outline-none focus:border-apeejay-blue
+                        focus:ring-2 focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+
+            <div class="md:col-span-2">
+
+                <label class="block text-sm font-medium text-slate-700 mb-2">
+                    Floor
+                </label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Block A - First Floor"
+                    class="
+                        w-full px-4 py-3 rounded-lg border border-slate-200
+                        outline-none focus:border-apeejay-blue
+                        focus:ring-2 focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+            <div class="md:col-span-2">
+
+    <label class="block text-sm font-medium text-slate-700 mb-3">
+
+        Room Status
+
+    </label>
+
+
+    <div class="space-y-3">
+
+
+        <!-- AVAILABLE -->
+
+        <label
+            class="
+                flex
+                items-center
+                gap-3
+                p-4
+                rounded-lg
+                border
+                border-slate-200
+                cursor-pointer
+                hover:bg-blue-50
+            "
+        >
+
+            <input
+                type="radio"
+                name="status"
+                value="available"
+                checked
+                class="room-status-radio accent-orange-500"
+            >
+
+
+            <div>
+
+                <p class="font-medium text-slate-700">
+
+                    Available
+
+                </p>
+
+                <p class="text-xs text-slate-400">
+
+                    Room is available for timetable allocation.
+
+                </p>
+
+            </div>
+
+        </label>
+
+
+        <!-- ALLOTTED -->
+
+        <label
+            class="
+                flex
+                items-center
+                gap-3
+                p-4
+                rounded-lg
+                border
+                border-slate-200
+                cursor-pointer
+                hover:bg-orange-50
+            "
+        >
+
+            <input
+                type="radio"
+                name="status"
+                value="allotted"
+                class="room-status-radio accent-orange-500"
+            >
+
+
+            <div>
+
+                <p class="font-medium text-slate-700">
+
+                    Unavailable / Allotted
+
+                </p>
+
+                <p class="text-xs text-slate-400">
+
+                    Room is currently assigned to a class.
+
+                </p>
+
+            </div>
+
+        </label>
+
+    </div>
+
+</div>
+
+
+<!-- ALLOTTED CLASS -->
+
+<div
+    id="allottedClassContainer"
+    class="md:col-span-2 hidden"
+>
+
+    <label
+        class="block text-sm font-medium text-slate-700 mb-2"
+        for="allotted_to"
+    >
+
+        Class Allotted To
+
+        <span class="text-red-500">
+            *
+        </span>
+
+    </label>
+
+
+    <input
+        type="text"
+        name="allotted_to"
+        id="allotted_to"
+        placeholder="B.Tech CSE 3rd Semester A"
+        class="
+            w-full
+            px-4
+            py-3
+            rounded-lg
+            border
+            border-slate-200
+            outline-none
+            focus:border-apeejay-blue
+            focus:ring-2
+            focus:ring-blue-100
+        "
+    >
+
+
+    <p class="text-xs text-slate-400 mt-2">
+
+        Enter the class currently using this room.
+
+    </p>
+
+</div>
+
+
+            <div class="md:col-span-2">
+
+                <label class="flex items-center gap-3 cursor-pointer">
+
+                    <input
+                        type="checkbox"
+                        name="is_available"
+                        checked
+                        class="w-4 h-4 accent-orange-500"
+                    >
+
+                    <span class="text-sm font-medium text-slate-700">
+                        Room is Not Alotted yet to any class.
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-slate-100">
+
+            <a
+                href="{% url 'rooms' %}"
+                class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 text-sm"
+            >
+                Cancel
+            </a>
+
+            <button
+                type="submit"
+                class="px-5 py-2.5 rounded-lg bg-apeejay-orange text-white text-sm font-semibold hover:bg-orange-600"
+            >
+                Add Room
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const statusRadios =
+    document.querySelectorAll(
+        ".room-status-radio"
+    );
+
+
+const allottedContainer =
+    document.getElementById(
+        "allottedClassContainer"
+    );
+
+
+const allottedInput =
+    document.getElementById(
+        "allotted_to"
+    );
+
+
+function updateAllottedField() {
+
+    const selected =
+        document.querySelector(
+            ".room-status-radio:checked"
+        );
+
+
+    if (
+        selected &&
+        selected.value === "allotted"
+    ) {
+
+        allottedContainer.classList.remove(
+            "hidden"
+        );
+
+        allottedInput.required = true;
+
+    } else {
+
+        allottedContainer.classList.add(
+            "hidden"
+        );
+
+        allottedInput.required = false;
+
+        allottedInput.value = "";
+
+    }
+
+}
+
+
+statusRadios.forEach(
+    radio => {
+
+        radio.addEventListener(
+            "change",
+            updateAllottedField
+        );
+
+    }
+);
+
+
+updateAllottedField();
+
+</script>
+
+{% endblock %}

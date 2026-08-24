@@ -1,0 +1,336 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Subjects | Timetable Management System
+{% endblock %}
+
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto">
+
+
+    <!-- HEADER -->
+
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+
+        <div>
+
+            <h1 class="text-3xl font-bold text-apeejay-blue">
+                Subjects
+            </h1>
+
+            <p class="mt-1 text-slate-500">
+                Manage subjects and subject codes.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'add_subject' %}"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-apeejay-orange text-white font-semibold text-sm hover:bg-orange-600 shadow-sm"
+        >
+
+            <span class="text-lg">+</span>
+
+            Add Subject
+
+        </a>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="bg-white border border-blue-100 rounded-xl p-4 mb-5 shadow-sm">
+
+        <form method="GET">
+
+            <div class="relative">
+
+                <svg
+                    class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+
+                    <circle cx="11" cy="11" r="7"/>
+
+                    <path
+                        stroke-linecap="round"
+                        d="M20 20l-4-4"
+                    />
+
+                </svg>
+
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search subject by name or subject code..."
+                    class="w-full pl-12 pr-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-sm outline-none focus:bg-white focus:border-apeejay-blue"
+                >
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        <div class="mb-5 space-y-2">
+
+            {% for message in messages %}
+
+                <div class="px-4 py-3 rounded-lg text-sm bg-green-50 text-green-700 border border-green-200">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- TABLE -->
+
+    <div class="bg-white border border-blue-100 rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-apeejay-blue text-white">
+
+                    <tr>
+
+                        <th class="px-6 py-4 text-left">
+                            Subject Name
+                        </th>
+
+                        <th class="px-6 py-4 text-left">
+                            Subject Code
+                        </th>
+
+                        <th class="px-6 py-4 text-left">
+                            Teacher
+                        </th>
+
+                        <th class="px-6 py-4 text-center">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for subject in subjects %}
+
+                    <tr class="hover:bg-slate-50 transition">
+
+
+                        <!-- SUBJECT NAME -->
+
+                        <td class="px-6 py-4">
+
+                            <span class="font-medium text-slate-800">
+                                {{ subject.name }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- SUBJECT CODE -->
+
+                        <td class="px-6 py-4">
+
+                            <span
+                                class="
+                                    inline-flex
+                                    px-3
+                                    py-1
+                                    rounded-lg
+                                    bg-blue-50
+                                    text-apeejay-blue
+                                    text-sm
+                                    font-medium
+                                "
+                            >
+                                {{ subject.code }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- TEACHER -->
+
+                        <td class="px-6 py-4">
+
+                            {% if subject.teacher %}
+
+                                <div>
+
+                                    <p class="font-medium text-slate-800">
+                                        {{ subject.teacher.name }}
+                                    </p>
+
+                                    {% if subject.teacher.department %}
+
+                                        <p class="text-sm text-slate-500">
+                                            {{ subject.teacher.department.name }}
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="text-slate-400">
+                                    No teacher assigned
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTION -->
+
+                        <td class="px-6 py-4 text-center">
+
+                            <a
+                                href="{% url 'edit_subject' subject.id %}"
+                                class="
+                                    inline-flex
+                                    items-center
+                                    justify-center
+                                    w-10
+                                    h-10
+                                    rounded-lg
+                                    bg-blue-50
+                                    text-apeejay-blue
+                                    hover:bg-blue-100
+                                    transition
+                                "
+                                title="Edit Subject"
+                            >
+                                ✎
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="px-6 py-12 text-center text-slate-400"
+                        >
+                            No subjects found.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const selectAllSubjects =
+    document.getElementById(
+        "selectAllSubjects"
+    );
+
+const subjectCheckboxes =
+    document.querySelectorAll(
+        ".subject-checkbox"
+    );
+
+
+function updateSubjectSelectAll() {
+
+    if (
+        !selectAllSubjects ||
+        subjectCheckboxes.length === 0
+    ) {
+        return;
+    }
+
+    const checked =
+        document.querySelectorAll(
+            ".subject-checkbox:checked"
+        ).length;
+
+
+    selectAllSubjects.checked =
+        checked === subjectCheckboxes.length;
+
+
+    selectAllSubjects.indeterminate =
+        checked > 0 &&
+        checked < subjectCheckboxes.length;
+}
+
+
+selectAllSubjects?.addEventListener(
+    "change",
+    function () {
+
+        subjectCheckboxes.forEach(
+            checkbox => {
+
+                checkbox.checked =
+                    selectAllSubjects.checked;
+
+            }
+        );
+
+        selectAllSubjects.indeterminate = false;
+
+    }
+);
+
+
+subjectCheckboxes.forEach(
+    checkbox => {
+
+        checkbox.addEventListener(
+            "change",
+            updateSubjectSelectAll
+        );
+
+    }
+);
+
+
+updateSubjectSelectAll();
+
+</script>
+
+{% endblock %}

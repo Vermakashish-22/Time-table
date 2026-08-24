@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Verify Your Email</title>
+
+</head>
+
+<body>
+
+    <div class="verification-container">
+
+        <h1>Email Verification</h1>
+
+        <p>
+
+            Hello {{ pending.full_name }},
+
+        </p>
+
+        <p>
+
+            Please click the button below to verify your
+            email address and complete your account creation.
+
+        </p>
+
+        <p>
+
+            <strong>
+                {{ pending.email }}
+            </strong>
+
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit">
+
+                ✓ Verify My Email
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

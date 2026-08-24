@@ -1,0 +1,396 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Rooms | Timetable Management System
+{% endblock %}
+
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+
+        <div>
+
+            <h1 class="text-3xl font-bold text-apeejay-blue">
+                Rooms
+            </h1>
+
+            <p class="mt-1 text-slate-500">
+                Manage classrooms and their availability.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'add_room' %}"
+            class="
+                inline-flex
+                items-center
+                justify-center
+                gap-2
+                px-5
+                py-2.5
+                rounded-lg
+                bg-apeejay-orange
+                text-white
+                font-semibold
+                text-sm
+                hover:bg-orange-600
+                shadow-sm
+                transition
+            "
+        >
+
+            <span class="text-lg leading-none">+</span>
+
+            Add Room
+
+        </a>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="bg-white border border-blue-100 rounded-xl p-4 mb-5 shadow-sm">
+
+        <form method="GET">
+
+            <div class="relative">
+
+                <svg
+                    class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="11" cy="11" r="7"/>
+                    <path stroke-linecap="round" d="M20 20l-4-4"/>
+                </svg>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search room by name or location..."
+                    class="
+                        w-full
+                        pl-12
+                        pr-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        bg-slate-50
+                        text-sm
+                        outline-none
+                        focus:bg-white
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        <div class="mb-5 space-y-2">
+
+            {% for message in messages %}
+
+                <div class="
+                    px-4 py-3 rounded-lg text-sm
+                    {% if message.tags == 'success' %}
+                        bg-green-50 text-green-700 border border-green-200
+                    {% else %}
+                        bg-red-50 text-red-700 border border-red-200
+                    {% endif %}
+                ">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- TABLE -->
+
+    <div class="bg-white border border-blue-100 rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-apeejay-blue text-white">
+
+                    <tr>
+
+                        <th class="px-5 py-4 w-12">
+                            <input
+                                type="checkbox"
+                                id="selectAllRooms"
+                                class="w-4 h-4 accent-orange-500 cursor-pointer"
+                            >
+                        </th>
+
+                        <th class="px-5 py-4">
+                            Room Name
+                        </th>
+
+                        <th class="px-5 py-4">
+                            Capacity
+                        </th>
+
+                        <th class="px-5 py-4">
+                            Floor
+                        </th>
+
+                        <th class="px-5 py-4">
+                            Status
+                        </th>
+
+                        <th class="px-5 py-4">
+                            Class Alotted
+                        </th>
+
+                        <th class="px-5 py-4 text-center">
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for room in rooms %}
+
+                        <tr class="hover:bg-blue-50/50 transition">
+
+                            <td class="px-5 py-4">
+
+                                <input
+                                    type="checkbox"
+                                    class="room-checkbox w-4 h-4 accent-orange-500 cursor-pointer"
+                                    value="{{ room.id }}"
+                                >
+
+                            </td>
+
+
+                            <td class="px-5 py-4 font-semibold text-slate-800">
+                                {{ room.name }}
+                            </td>
+
+
+                            <td class="px-5 py-4 text-slate-600">
+                                {{ room.capacity }}
+                            </td>
+
+
+                            <td class="px-5 py-4 text-slate-600">
+                                {{ room.location|default:"-" }}
+                            </td>
+
+                            <td class="px-5 py-4">
+
+                            {% if room.is_available %}
+
+                                <span
+                                    class="
+                                        inline-flex
+                                        px-3 py-1
+                                        rounded-full
+                                        bg-green-50
+                                        text-green-700
+                                        border
+                                        border-green-100
+                                        text-xs
+                                        font-semibold
+                                    "
+                                >
+
+                                    Available
+
+                                </span>
+
+                            {% else %}
+
+                                <span
+                                    class="
+                                        inline-flex
+                                        px-3 py-1
+                                        rounded-full
+                                        bg-orange-50
+                                        text-orange-700
+                                        border
+                                        border-orange-100
+                                        text-xs
+                                        font-semibold
+                                    "
+                                >
+
+                                    Allotted
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                            <td class="px-6 py-4 text-sm text-slate-600">
+                                {% if room.allotted_to %}
+                                    <span class="font-medium text-slate-700">
+                                        {{ room.allotted_to }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-slate-400">
+                                        -
+                                    </span>
+                                {% endif %}
+                            </td>
+
+
+                            <td class="px-5 py-4 text-center">
+
+                                <a
+                                    href="{% url 'edit_room' room.id %}"
+                                    class="
+                                        inline-flex
+                                        items-center
+                                        justify-center
+                                        w-9 h-9
+                                        rounded-lg
+                                        bg-blue-50
+                                        text-apeejay-blue
+                                        hover:bg-apeejay-blue
+                                        hover:text-white
+                                        transition
+                                    "
+                                    title="Edit room"
+                                >
+                                    ✎
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="px-5 py-16 text-center"
+                            >
+
+                                <h3 class="font-semibold text-slate-700">
+                                    No rooms found
+                                </h3>
+
+                                <p class="text-sm text-slate-400 mt-1">
+                                    Add a room to get started.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const selectAllRooms =
+    document.getElementById("selectAllRooms");
+
+const roomCheckboxes =
+    document.querySelectorAll(".room-checkbox");
+
+
+function updateRoomSelectAll() {
+
+    if (!selectAllRooms || roomCheckboxes.length === 0) {
+        return;
+    }
+
+    const checked =
+        document.querySelectorAll(
+            ".room-checkbox:checked"
+        ).length;
+
+    selectAllRooms.checked =
+        checked === roomCheckboxes.length;
+
+    selectAllRooms.indeterminate =
+        checked > 0 &&
+        checked < roomCheckboxes.length;
+}
+
+
+if (selectAllRooms) {
+
+    selectAllRooms.addEventListener(
+        "change",
+        function () {
+
+            roomCheckboxes.forEach(
+                checkbox => {
+                    checkbox.checked =
+                        selectAllRooms.checked;
+                }
+            );
+
+            selectAllRooms.indeterminate = false;
+
+        }
+    );
+}
+
+
+roomCheckboxes.forEach(
+    checkbox => {
+
+        checkbox.addEventListener(
+            "change",
+            updateRoomSelectAll
+        );
+
+    }
+);
+
+
+updateRoomSelectAll();
+
+</script>
+
+{% endblock %}

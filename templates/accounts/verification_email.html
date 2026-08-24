@@ -1,0 +1,250 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Your Email</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 0;
+    background-color: #f1f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+">
+
+    <table
+        width="100%"
+        cellpadding="0"
+        cellspacing="0"
+        style="padding: 40px 15px;"
+    >
+        <tr>
+            <td align="center">
+
+                <table
+                    width="600"
+                    cellpadding="0"
+                    cellspacing="0"
+                    style="
+                        max-width: 600px;
+                        width: 100%;
+                        background-color: #ffffff;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+                    "
+                >
+
+                    <!-- HEADER -->
+
+                    <tr>
+                        <td
+                            align="center"
+                            style="
+                                background-color: #3157a6;
+                                padding: 35px 25px;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    width: 70px;
+                                    height: 70px;
+                                    background-color: #ffffff;
+                                    border-radius: 14px;
+                                    margin: 0 auto 20px auto;
+                                    line-height: 70px;
+                                    font-size: 34px;
+                                "
+                            >
+                                ✉️
+                            </div>
+
+                            <h1
+                                style="
+                                    margin: 0;
+                                    color: #ffffff;
+                                    font-size: 30px;
+                                    font-weight: 700;
+                                "
+                            >
+                                Verify Your Email
+                            </h1>
+
+                            <p
+                                style="
+                                    margin: 10px 0 0 0;
+                                    color: #e5edff;
+                                    font-size: 16px;
+                                "
+                            >
+                                Timetable Management System
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- CONTENT -->
+
+                    <tr>
+                        <td style="padding: 40px 35px;">
+
+                            <h2
+                                style="
+                                    margin: 0 0 18px 0;
+                                    color: #172554;
+                                    font-size: 22px;
+                                "
+                            >
+                                Hello {{ full_name }},
+                            </h2>
+
+                            <p
+                                style="
+                                    margin: 0 0 18px 0;
+                                    color: #475569;
+                                    font-size: 16px;
+                                    line-height: 1.7;
+                                "
+                            >
+                                Thank you for registering with the
+                                <strong>Timetable Management System</strong>.
+                            </p>
+
+                            <p
+                                style="
+                                    margin: 0 0 28px 0;
+                                    color: #475569;
+                                    font-size: 16px;
+                                    line-height: 1.7;
+                                "
+                            >
+                                Please verify your email address by clicking
+                                the button below to complete your registration.
+                            </p>
+
+
+                            <!-- VERIFY BUTTON -->
+
+                            <table
+                                width="100%"
+                                cellpadding="0"
+                                cellspacing="0"
+                            >
+                                <tr>
+                                    <td align="center">
+
+                                        <a
+                                            href="{{ verification_url }}"
+                                            style="
+                                                display: inline-block;
+                                                padding: 14px 30px;
+                                                background-color: #3157a6;
+                                                color: #ffffff;
+                                                text-decoration: none;
+                                                border-radius: 8px;
+                                                font-size: 16px;
+                                                font-weight: 700;
+                                            "
+                                        >
+                                            Verify My Email
+                                        </a>
+
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                            <!-- INFORMATION BOX -->
+
+                            <div
+                                style="
+                                    margin-top: 35px;
+                                    padding: 18px;
+                                    background-color: #fff7ed;
+                                    border: 1px solid #fed7aa;
+                                    border-radius: 10px;
+                                "
+                            >
+
+                                <p
+                                    style="
+                                        margin: 0;
+                                        color: #9a3412;
+                                        font-size: 14px;
+                                        line-height: 1.6;
+                                    "
+                                >
+                                    <strong>Important:</strong>
+                                    If you did not create this account,
+                                    you can safely ignore this email.
+                                </p>
+
+                            </div>
+
+
+                            <!-- FALLBACK LINK -->
+
+                            <p
+                                style="
+                                    margin: 30px 0 8px 0;
+                                    color: #64748b;
+                                    font-size: 13px;
+                                "
+                            >
+                                If the button doesn't work, copy and paste
+                                the following link into your browser:
+                            </p>
+
+                            <p
+                                style="
+                                    margin: 0;
+                                    word-break: break-all;
+                                    color: #3157a6;
+                                    font-size: 13px;
+                                "
+                            >
+                                {{ verification_url }}
+                            </p>
+
+                        </td>
+                    </tr>
+
+
+                    <!-- FOOTER -->
+
+                    <tr>
+                        <td
+                            align="center"
+                            style="
+                                padding: 22px;
+                                background-color: #f8fafc;
+                                border-top: 1px solid #e2e8f0;
+                            "
+                        >
+
+                            <p
+                                style="
+                                    margin: 0;
+                                    color: #64748b;
+                                    font-size: 13px;
+                                "
+                            >
+                                Regards,<br>
+                                <strong>Timetable Management System</strong>
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

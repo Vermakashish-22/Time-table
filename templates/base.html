@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Timetable Maker
+        {% endblock %}
+    </title>
+
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        collegeBlue: '#1E3A8A',
+
+                        collegeOrange: '#F97316',
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    {% block extra_head %}
+    {% endblock %}
+
+</head>
+
+
+<body class="bg-white text-[#1E3A8A]">
+
+
+    <!-- ================================================= -->
+    <!-- FIXED COLLEGE NAVBAR -->
+    <!-- ================================================= -->
+
+    <header class="
+        fixed
+        top-0
+        left-0
+        right-0
+
+        z-50
+
+        h-[86px]
+
+        bg-[#1E3A8A]
+
+        shadow-lg
+    ">
+
+        <div class="
+            h-full
+
+            w-full
+
+            px-6
+            sm:px-8
+            lg:px-10
+        ">
+
+            <div class="
+                h-full
+
+                flex
+                items-center
+
+                gap-4
+                sm:gap-5
+            ">
+
+
+                <!-- ===================================== -->
+                <!-- COLLEGE LOGO -->
+                <!-- ===================================== -->
+
+                <div class="
+                    flex-shrink-0
+
+                    w-[58px]
+                    h-[58px]
+
+                    sm:w-[64px]
+                    sm:h-[64px]
+
+                    bg-white
+
+                    rounded-xl
+
+                    p-1.5
+
+                    flex
+                    items-center
+                    justify-center
+
+                    shadow-md
+                ">
+
+                    <img
+                        src="{% static 'images/college-logo2.png' %}"
+
+                        alt="College Logo"
+
+                        class="
+                            w-full
+                            h-full
+
+                            object-contain
+
+                            rounded-lg
+                        "
+                    >
+
+                </div>
+
+
+
+                <!-- ===================================== -->
+                <!-- COLLEGE INFORMATION -->
+                <!-- ===================================== -->
+
+                <div class="
+                    min-w-0
+                ">
+
+                    <h1 class="
+                        text-white
+
+                        text-lg
+                        sm:text-xl
+                        md:text-2xl
+
+                        font-extrabold
+
+                        leading-tight
+
+                        tracking-wide
+
+                        truncate
+                    ">
+
+                        APEEJAY INSTITUTE OF MANAGEMENT
+                        AND ENGINEERING TECHNICAL CAMPUS
+
+                    </h1>
+
+
+                    <p class="
+                        mt-1
+
+                        text-white/80
+
+                        text-xs
+                        sm:text-sm
+
+                        font-medium
+
+                        tracking-wide
+                    ">
+
+                        Timetable Management System
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================================================= -->
+    <!-- PAGE CONTENT -->
+    <!-- ================================================= -->
+
+    <main class="pt-[86px] min-h-screen">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+
+</body>
+
+</html>
