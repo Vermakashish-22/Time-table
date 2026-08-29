@@ -8,13 +8,14 @@ from django.conf import settings
 from django.contrib.auth.hashers import make_password
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
-from django.utils import timezone
 from institutions.models import College
-
+from teacher.models import Subject
 from .models import User, PendingUser
-
+from django.db.models import Q
 from .models import User
 from institutions.models import College
+from teacher.views import (teachers,add_teacher,edit_teacher,delete_teacher,)
+from resources.views import (rooms,add_room,edit_room,delete_room,labs,add_lab,edit_lab,delete_lab,subjects,add_subject,edit_subject,delete_subject,)
 
 
 # =========================================================
@@ -612,3 +613,46 @@ def students(request):
         request,
         "student/students.html"
     )
+
+
+@login_required
+def rooms(request):
+    return render(request, "resources/rooms.html")
+
+
+@login_required
+def subjects(request):
+
+    search = request.GET.get(
+        "search",
+        ""
+    ).strip()
+
+    subjects = Subject.objects.select_related(
+        "teacher",
+        "teacher__department"
+    ).order_by("name")
+
+    if search:
+
+        subjects = subjects.filter(
+            Q(name__icontains=search)
+            |
+            Q(code__icontains=search)
+        )
+
+    return render(
+        request,
+        "resources/subjects.html",
+        {
+            "subjects": subjects,
+            "search": search,
+        }
+    )
+
+
+@login_required
+def labs(request):
+    return render(request, "resources/labs.html")
+
+

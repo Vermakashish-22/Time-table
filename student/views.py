@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-
+from teacher.models import AcademicClass, Teacher
 from teacher.models import AcademicClass
 
 
@@ -24,7 +24,7 @@ def students(request):
 
     return render(
         request,
-        "dashboard/students.html",
+        "student/students.html",
         {
             "classes": classes,
             "search": search,
@@ -35,49 +35,29 @@ def students(request):
 @login_required
 def add_class(request):
 
+    teachers = Teacher.objects.all().order_by("name")
+
     if request.method == "POST":
 
-        class_name = request.POST.get(
-            "name",
-            ""
-        ).strip()
+        name = request.POST.get("name", "").strip()
+        student_count = request.POST.get("student_count", "0").strip()
+        cti_id = request.POST.get("cti")
 
-        student_count = request.POST.get(
-            "student_count",
-            "0"
-        ).strip()
-
-        # -------------------------
-        # CLASS NAME VALIDATION
-        # -------------------------
-
-        if not class_name:
-
-            messages.error(
-                request,
-                "Class name is required."
-            )
-
+        if not name:
+            messages.error(request, "Class name is required.")
             return render(
                 request,
-                "student/add_class.html"
+                "student/add_class.html",
+                {"teachers": teachers}
             )
-
-        # -------------------------
-        # STUDENT COUNT VALIDATION
-        # -------------------------
 
         try:
-
-            student_count = int(
-                student_count
-            )
+            student_count = int(student_count)
 
             if student_count < 0:
                 raise ValueError
 
         except ValueError:
-
             messages.error(
                 request,
                 "Student count must be a valid non-negative number."
@@ -86,18 +66,11 @@ def add_class(request):
             return render(
                 request,
                 "student/add_class.html",
-                {
-                    "class_name": class_name,
-                    "student_count": student_count,
-                }
+                {"teachers": teachers}
             )
 
-        # -------------------------
-        # DUPLICATE CLASS CHECK
-        # -------------------------
-
         if AcademicClass.objects.filter(
-            name__iexact=class_name
+            name__iexact=name
         ).exists():
 
             messages.error(
@@ -108,35 +81,36 @@ def add_class(request):
             return render(
                 request,
                 "student/add_class.html",
-                {
-                    "class_name": class_name,
-                    "student_count": student_count,
-                }
+                {"teachers": teachers}
             )
 
-        # -------------------------
-        # CREATE CLASS
-        # -------------------------
-
+        # Create class
         academic_class = AcademicClass.objects.create(
-            name=class_name,
+            name=name,
             student_count=student_count
         )
 
+        # Assign CTI teacher
+        if cti_id:
+            try:
+                teacher = Teacher.objects.get(id=cti_id)
+                teacher.cti_class = academic_class
+                teacher.save()
+            except Teacher.DoesNotExist:
+                pass
+
         messages.success(
             request,
-            f"Class '{academic_class.name}' added successfully."
+            "Class added successfully."
         )
 
         return redirect("students")
 
-    # GET REQUEST
-
     return render(
         request,
-        "student/add_class.html"
+        "student/add_class.html",
+        {"teachers": teachers}
     )
-
 
 @login_required
 def edit_class(request, class_id):

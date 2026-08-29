@@ -491,6 +491,7 @@ def delete_lab(request, lab_id):
     return redirect("labs")
 
 
+
 @login_required
 def subjects(request):
 
@@ -508,8 +509,13 @@ def subjects(request):
     )
 
 
+
 @login_required
 def add_subject(request):
+
+    teachers = Teacher.objects.select_related(
+        "department"
+    ).order_by("name")
 
     if request.method == "POST":
 
@@ -523,6 +529,10 @@ def add_subject(request):
             ""
         ).strip().upper()
 
+        teacher_id = request.POST.get(
+            "teacher"
+        )
+
         if not name or not code:
 
             messages.error(
@@ -532,7 +542,10 @@ def add_subject(request):
 
             return render(
                 request,
-                "resources/add_subject.html"
+                "resources/add_subject.html",
+                {
+                    "teachers": teachers,
+                }
             )
 
         if Subject.objects.filter(
@@ -546,12 +559,16 @@ def add_subject(request):
 
             return render(
                 request,
-                "resources/add_subject.html"
+                "resources/add_subject.html",
+                {
+                    "teachers": teachers,
+                }
             )
 
-        Subject.objects.create(
+        subject = Subject.objects.create(
             name=name,
             code=code,
+            teacher_id=teacher_id or None,
         )
 
         messages.success(
@@ -561,14 +578,14 @@ def add_subject(request):
 
         return redirect("subjects")
 
-    teachers = Teacher.objects.select_related("department").all()
     return render(
         request,
         "resources/add_subject.html",
         {
-            "teachers": teachers
+            "teachers": teachers,
         }
     )
+
 
 @login_required
 def edit_subject(request, subject_id):
@@ -577,6 +594,10 @@ def edit_subject(request, subject_id):
         Subject,
         id=subject_id
     )
+
+    teachers = Teacher.objects.select_related(
+        "department"
+    ).order_by("name")
 
     if request.method == "POST":
 
@@ -590,6 +611,10 @@ def edit_subject(request, subject_id):
             ""
         ).strip().upper()
 
+        teacher_id = request.POST.get(
+            "teacher"
+        )
+
         if not name or not code:
 
             messages.error(
@@ -602,6 +627,7 @@ def edit_subject(request, subject_id):
                 "resources/edit_subject.html",
                 {
                     "subject": subject,
+                    "teachers": teachers,
                 }
             )
 
@@ -623,11 +649,17 @@ def edit_subject(request, subject_id):
                 "resources/edit_subject.html",
                 {
                     "subject": subject,
+                    "teachers": teachers,
                 }
             )
 
         subject.name = name
         subject.code = code
+
+        if teacher_id:
+            subject.teacher_id = teacher_id
+        else:
+            subject.teacher = None
 
         subject.save()
 
@@ -639,11 +671,11 @@ def edit_subject(request, subject_id):
         return redirect("subjects")
 
     return render(
-    request,
+        request,
         "resources/edit_subject.html",
         {
             "subject": subject,
-            "teachers": teachers
+            "teachers": teachers,
         }
     )
 

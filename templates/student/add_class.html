@@ -1,70 +1,57 @@
 {% extends "base_main.html" %}
 
 {% block title %}
-Students | Timetable Management System
+Add Class | Timetable Management System
 {% endblock %}
 
 {% block content %}
 
-<div class="max-w-7xl mx-auto">
-
+<div class="max-w-5xl mx-auto">
 
     <!-- HEADER -->
 
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-
-        <div>
-
-            <h1 class="text-3xl font-bold text-apeejay-blue">
-                Students
-            </h1>
-
-            <p class="text-slate-500 mt-1">
-                Manage academic classes and student counts.
-            </p>
-
-        </div>
-
+    <div class="mb-6">
 
         <a
-            href="{% url 'add_class' %}"
-            class="
-                inline-flex
-                items-center
-                justify-center
-                px-5
-                py-3
-                rounded-lg
-                bg-apeejay-orange
-                text-white
-                font-semibold
-                text-sm
-                hover:opacity-90
-                transition
-            "
+            href="{% url 'students' %}"
+            class="text-apeejay-blue hover:underline text-sm font-medium"
         >
-            + Add Class
+            ← Back to Students
         </a>
+
+        <h1 class="text-3xl font-bold text-apeejay-blue mt-6">
+            Add Class
+        </h1>
+
+        <p class="text-slate-500 mt-1">
+            Add a new academic class and student count.
+        </p>
 
     </div>
 
 
-    <!-- SEARCH -->
+    <!-- FORM -->
 
-    <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-5 mb-6">
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-sm p-7">
 
-        <form
-            method="GET"
-            class="flex flex-col sm:flex-row gap-3"
-        >
+        <form method="POST">
 
-            <div class="relative flex-1">
+            {% csrf_token %}
+
+
+            <!-- CLASS NAME -->
+
+            <div class="mb-6">
+
+                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                    Class Name
+                </label>
 
                 <input
                     type="text"
-                    name="search"
-                    value="{{ search }}"
-                    placeholder="Search class..."
+                    name="name"
+                    required
+                    placeholder="e.g. B.Tech CSE 3rd Year"
                     class="
                         w-full
                         px-4
@@ -82,25 +69,95 @@ Students | Timetable Management System
             </div>
 
 
-            <button
-                type="submit"
-                class="
-                    px-6
-                    py-3
-                    rounded-lg
-                    bg-apeejay-blue
-                    text-white
-                    font-medium
-                    text-sm
-                    hover:opacity-90
-                    transition
-                "
-            >
-                Search
-            </button>
+            <!-- STUDENT COUNT -->
+
+            <div class="mb-6">
+
+                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                    Number of Students
+                </label>
+
+                <input
+                    type="number"
+                    name="student_count"
+                    value="0"
+                    min="0"
+                    required
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+            </div>
 
 
-            {% if search %}
+            <!-- CTI -->
+
+            <div class="mb-6">
+
+                <label class="block text-sm font-semibold text-slate-700 mb-2">
+                    CTI
+                </label>
+
+                <select
+                    name="cti"
+                    class="
+                        w-full
+                        px-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        bg-white
+                        outline-none
+                        focus:border-apeejay-blue
+                        focus:ring-2
+                        focus:ring-blue-100
+                    "
+                >
+
+                    <option value="">
+                        Select CTI Teacher
+                    </option>
+
+                    {% for teacher in teachers %}
+
+                        <option value="{{ teacher.id }}">
+                            {{ teacher.name }}
+                            {% if teacher.department %}
+                                — {{ teacher.department.name }}
+                            {% endif %}
+                        </option>
+
+                    {% empty %}
+
+                        <option value="">
+                            No teachers have been added yet
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <p class="text-xs text-slate-400 mt-2">
+                    Select the teacher who will be the CTI for this class.
+                </p>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="border-t border-slate-100 pt-6 flex justify-end gap-3">
 
                 <a
                     href="{% url 'students' %}"
@@ -113,230 +170,32 @@ Students | Timetable Management System
                         text-slate-600
                         text-sm
                         font-medium
-                        text-center
                         hover:bg-slate-50
                     "
                 >
-                    Clear
+                    Cancel
                 </a>
 
-            {% endif %}
+                <button
+                    type="submit"
+                    class="
+                        px-6
+                        py-3
+                        rounded-lg
+                        bg-apeejay-orange
+                        text-white
+                        font-semibold
+                        text-sm
+                        hover:opacity-90
+                        transition
+                    "
+                >
+                    Add Class
+                </button>
+
+            </div>
 
         </form>
-
-    </div>
-
-
-    <!-- TABLE -->
-
-    <div class="bg-white rounded-2xl border border-blue-100 shadow-sm overflow-hidden">
-
-        <div class="overflow-x-auto">
-
-            <table class="w-full">
-
-                <thead class="bg-apeejay-blue text-white">
-
-                    <tr>
-
-                        <th class="px-6 py-4 text-left text-sm font-semibold">
-                            Class Name
-                        </th>
-
-                        <th class="px-6 py-4 text-left text-sm font-semibold">
-                            Students
-                        </th>
-
-                        <th class="px-6 py-4 text-left text-sm font-semibold">
-                            CTI
-                        </th>
-
-                        <th class="px-6 py-4 text-center text-sm font-semibold">
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody class="divide-y divide-slate-100">
-
-                    {% for academic_class in classes %}
-
-                    <tr class="hover:bg-slate-50 transition">
-
-
-                        <!-- CLASS -->
-
-                        <td class="px-6 py-5">
-
-                            <p class="font-medium text-slate-800">
-                                {{ academic_class.name }}
-                            </p>
-
-                        </td>
-
-
-                        <!-- STUDENT COUNT -->
-
-                        <td class="px-6 py-5">
-
-                            <span
-                                class="
-                                    inline-flex
-                                    items-center
-                                    px-3
-                                    py-1
-                                    rounded-full
-                                    bg-blue-50
-                                    text-apeejay-blue
-                                    text-sm
-                                    font-semibold
-                                "
-                            >
-                                {{ academic_class.student_count }}
-                            </span>
-
-                        </td>
-
-
-                        <!-- CTI -->
-
-                        <td class="px-6 py-5">
-
-                            {% with cti_teacher=academic_class.class_teacher.first %}
-
-                                {% if cti_teacher %}
-
-                                    <div>
-
-                                        <p class="font-medium text-slate-800">
-                                            {{ cti_teacher.name }}
-                                        </p>
-
-                                        {% if cti_teacher.department %}
-
-                                            <p class="text-xs text-slate-400 mt-1">
-                                                {{ cti_teacher.department.name }}
-                                            </p>
-
-                                        {% endif %}
-
-                                    </div>
-
-                                {% else %}
-
-                                    <span class="text-slate-400">
-                                        -
-                                    </span>
-
-                                {% endif %}
-
-                            {% endwith %}
-
-                        </td>
-
-
-                        <!-- ACTION -->
-
-                        <td class="px-6 py-5 text-center">
-
-                            <div class="flex items-center justify-center gap-2">
-
-
-                                <!-- EDIT -->
-
-                                <a
-                                    href="{% url 'edit_class' academic_class.id %}"
-                                    title="Edit Class"
-                                    class="
-                                        inline-flex
-                                        items-center
-                                        justify-center
-                                        w-10
-                                        h-10
-                                        rounded-lg
-                                        bg-blue-50
-                                        text-apeejay-blue
-                                        hover:bg-blue-100
-                                        transition
-                                    "
-                                >
-                                    ✎
-                                </a>
-
-
-                                <!-- DELETE -->
-
-                                <form
-                                    method="POST"
-                                    action="{% url 'delete_class' academic_class.id %}"
-                                    onsubmit="return confirm('Are you sure you want to delete this class?');"
-                                >
-
-                                    {% csrf_token %}
-
-                                    <button
-                                        type="submit"
-                                        title="Delete Class"
-                                        class="
-                                            inline-flex
-                                            items-center
-                                            justify-center
-                                            w-10
-                                            h-10
-                                            rounded-lg
-                                            bg-red-50
-                                            text-red-600
-                                            hover:bg-red-100
-                                            transition
-                                        "
-                                    >
-                                        🗑
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-
-                    {% empty %}
-
-                    <tr>
-
-                        <td
-                            colspan="4"
-                            class="px-6 py-16 text-center"
-                        >
-
-                            <div class="text-slate-400">
-
-                                <p class="text-lg font-medium">
-                                    No classes found
-                                </p>
-
-                                <p class="text-sm mt-1">
-                                    Add your first academic class to get started.
-                                </p>
-
-                            </div>
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
 
     </div>
 

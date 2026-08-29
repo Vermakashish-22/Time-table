@@ -47,11 +47,4 @@ urlpatterns = [
         name="timetables"
     ),
 
-    path(
-        "students/",
-        views.students,
-        name="students"
-    )
-
-
 ]

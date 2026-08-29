@@ -257,80 +257,65 @@ Edit Teacher | Timetable Management System
         </div>
 
 
-        <!-- ================================================= -->
-        <!-- SUBJECTS -->
-        <!-- ================================================= -->
+       <!-- SUBJECTS -->
 
-        <div class="mt-6">
+<div class="mt-6">
 
-            <label
-                class="block text-sm font-medium text-slate-700 mb-2"
-            >
-                Subjects
-            </label>
+    <label class="block text-sm font-medium text-slate-700 mb-2">
+        Subjects
+    </label>
 
-            <div
-                class="
-                    border
-                    border-slate-200
-                    rounded-lg
-                    p-4
-                    grid
-                    grid-cols-1
-                    sm:grid-cols-2
-                    gap-3
-                    max-h-52
-                    overflow-y-auto
-                "
-            >
+    {% if subjects %}
+
+        <div class="border border-slate-200 rounded-lg p-4 bg-white">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
 
                 {% for subject in subjects %}
 
                     <label
-                        class="
-                            flex
-                            items-center
-                            gap-3
-                            cursor-pointer
-                            p-2
-                            rounded-lg
-                            hover:bg-blue-50
-                        "
+                        class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 hover:bg-blue-50 cursor-pointer"
                     >
 
                         <input
                             type="checkbox"
                             name="subjects"
                             value="{{ subject.id }}"
-                            class="subject-checkbox accent-orange-500"
                             {% if subject in teacher.subjects.all %}
                                 checked
                             {% endif %}
+                            class="w-4 h-4 text-apeejay-blue rounded"
                         >
 
-                        <span class="text-sm text-slate-700">
+                        <div>
 
-                            {{ subject.name }}
+                            <p class="font-medium text-slate-800">
+                                {{ subject.name }}
+                            </p>
 
-                            <span class="text-slate-400">
-                                ({{ subject.code }})
-                            </span>
+                            <p class="text-sm text-slate-500">
+                                {{ subject.code }}
+                            </p>
 
-                        </span>
+                        </div>
 
                     </label>
-
-                {% empty %}
-
-                    <p class="text-sm text-slate-400">
-                        No subjects have been added yet.
-                    </p>
 
                 {% endfor %}
 
             </div>
 
         </div>
+
+    {% else %}
+
+        <div class="border border-slate-200 rounded-lg p-4 text-slate-400">
+            No subjects have been added yet.
+        </div>
+
+    {% endif %}
+
+</div>
 
 
         <!-- ================================================= -->

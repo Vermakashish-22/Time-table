@@ -78,35 +78,31 @@ Edit Subject | Timetable Management System
                 </label>
 
                 <select
-                    name="teacher"
-                    required
-                    class="w-full px-4 py-3 rounded-lg border border-slate-200 bg-white"
-                >
+    name="teacher"
+    class="w-full px-4 py-3 rounded-lg border border-slate-200 bg-white text-slate-700 outline-none focus:border-apeejay-blue"
+>
 
-                    <option value="">
-                        Select Teacher
-                    </option>
+    <option value="">
+        Select Teacher
+    </option>
 
-                    {% for teacher in teachers %}
+    {% for teacher in teachers %}
 
-                        <option
-                            value="{{ teacher.id }}"
-                            {% if subject.teacher_id == teacher.id %}
-                                selected
-                            {% endif %}
-                        >
+        <option
+            value="{{ teacher.id }}"
+            {% if subject.teacher_id == teacher.id %}
+                selected
+            {% endif %}
+        >
+            {{ teacher.name }}
+            {% if teacher.department %}
+                - {{ teacher.department.name }}
+            {% endif %}
+        </option>
 
-                            {{ teacher.name }}
+    {% endfor %}
 
-                            {% if teacher.department %}
-                                — {{ teacher.department.name }}
-                            {% endif %}
-
-                        </option>
-
-                    {% endfor %}
-
-                </select>
+</select>
             </div>
 
         </div>

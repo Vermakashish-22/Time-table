@@ -23,4 +23,9 @@ urlpatterns = [
         include("student.urls")
     ),
 
+    path(
+        "timetables/", 
+        include("timetable.urls")
+    ),
+
 ]

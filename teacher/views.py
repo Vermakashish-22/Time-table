@@ -46,52 +46,79 @@ def teachers(request):
 @login_required
 def add_teacher(request):
 
+    subjects = Subject.objects.all().order_by("name")
     departments = Department.objects.all().order_by("name")
+    classes = AcademicClass.objects.all().order_by("name")
 
     if request.method == "POST":
 
         name = request.POST.get("name", "").strip()
-        email = request.POST.get("email", "").strip().lower()
+        email = request.POST.get("email", "").strip()
         designation = request.POST.get("designation", "").strip()
         department_id = request.POST.get("department")
+        cti_class_id = request.POST.get("cti_class")
 
-        if not name:
-            messages.error(request, "Teacher name is required.")
+        selected_subjects = request.POST.getlist("subjects")
+
+        if not name or not email or not designation:
+            messages.error(
+                request,
+                "Teacher name, email and designation are required."
+            )
 
             return render(
                 request,
-                "dashboard/add_teacher.html",
+                "teacher/add_teacher.html",
                 {
-                    "departments": departments
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
                 }
             )
 
-        if not email:
-            messages.error(request, "Teacher email is required.")
+        if not department_id:
+            messages.error(
+                request,
+                "Please select a department."
+            )
 
             return render(
                 request,
-                "dashboard/add_teacher.html",
+                "teacher/add_teacher.html",
                 {
-                    "departments": departments
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
                 }
             )
 
-        department = None
-
-        if department_id:
-
-            department = get_object_or_404(
-                Department,
-                id=department_id
+        if Teacher.objects.filter(email__iexact=email).exists():
+            messages.error(
+                request,
+                "A teacher with this email already exists."
             )
 
-        Teacher.objects.create(
+            return render(
+                request,
+                "teacher/add_teacher.html",
+                {
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
+                }
+            )
+
+        teacher = Teacher.objects.create(
             name=name,
             email=email,
             designation=designation,
-            department=department
+            department_id=department_id,
+            cti_class_id=cti_class_id or None,
         )
+
+        # Assign selected subjects
+        if selected_subjects:
+            teacher.subjects.set(selected_subjects)
 
         messages.success(
             request,
@@ -102,9 +129,11 @@ def add_teacher(request):
 
     return render(
         request,
-        "dashboard/add_teacher.html",
+        "teacher/add_teacher.html",
         {
-            "departments": departments
+            "subjects": subjects,
+            "departments": departments,
+            "classes": classes,
         }
     )
 
@@ -117,33 +146,87 @@ def edit_teacher(request, teacher_id):
         id=teacher_id
     )
 
+    subjects = Subject.objects.all().order_by("name")
     departments = Department.objects.all().order_by("name")
+    classes = AcademicClass.objects.all().order_by("name")
 
     if request.method == "POST":
 
         name = request.POST.get("name", "").strip()
-        email = request.POST.get("email", "").strip().lower()
+        email = request.POST.get("email", "").strip()
         designation = request.POST.get("designation", "").strip()
         department_id = request.POST.get("department")
+        cti_class_id = request.POST.get("cti_class")
 
+        selected_subjects = request.POST.getlist("subjects")
 
-        department = None
-
-        if department_id:
-
-            department = get_object_or_404(
-                Department,
-                id=department_id
+        if not name or not email or not designation:
+            messages.error(
+                request,
+                "Teacher name, email and designation are required."
             )
 
+            return render(
+                request,
+                "dashboard/edit_teacher.html",
+                {
+                    "teacher": teacher,
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
+                }
+            )
+
+        if not department_id:
+            messages.error(
+                request,
+                "Please select a department."
+            )
+
+            return render(
+                request,
+                "dashboard/edit_teacher.html",
+                {
+                    "teacher": teacher,
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
+                }
+            )
+
+        duplicate = Teacher.objects.filter(
+            email__iexact=email
+        ).exclude(
+            id=teacher.id
+        ).exists()
+
+        if duplicate:
+            messages.error(
+                request,
+                "Another teacher with this email already exists."
+            )
+
+            return render(
+                request,
+                "dashboard/edit_teacher.html",
+                {
+                    "teacher": teacher,
+                    "subjects": subjects,
+                    "departments": departments,
+                    "classes": classes,
+                }
+            )
 
         teacher.name = name
         teacher.email = email
         teacher.designation = designation
-        teacher.department = department
+        teacher.department_id = department_id
+        teacher.cti_class_id = cti_class_id or None
 
         teacher.save()
 
+        # Update subjects
+        teacher.subjects.set(selected_subjects)
 
         messages.success(
             request,
@@ -152,16 +235,16 @@ def edit_teacher(request, teacher_id):
 
         return redirect("teachers")
 
-
     return render(
         request,
         "dashboard/edit_teacher.html",
         {
             "teacher": teacher,
-            "departments": departments
+            "subjects": subjects,
+            "departments": departments,
+            "classes": classes,
         }
     )
-
 
 @login_required
 def delete_teacher(request, teacher_id):
