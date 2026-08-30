@@ -24,14 +24,65 @@ Students | Timetable Management System
 
         </div>
 
+        <div class="flex flex-col sm:flex-row gap-3">
+
+    <!-- UPLOAD FILE -->
+
+        <form
+            method="POST"
+            action="{% url 'upload_classes' %}"
+            enctype="multipart/form-data"
+            class="flex items-center gap-2"
+        >
+
+            {% csrf_token %}
+
+            <label
+                for="class-file"
+                class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    border
+                    border-apeejay-blue
+                    text-apeejay-blue
+                    bg-white
+                    font-semibold
+                    text-sm
+                    hover:bg-blue-50
+                    cursor-pointer
+                    transition
+                "
+            >
+                ↑ Upload File
+            </label>
+
+            <input
+                id="class-file"
+                type="file"
+                name="file"
+                accept=".csv,.xlsx,.xls"
+                class="hidden"
+                onchange="this.form.submit()"
+            >
+
+        </form>
+
+        <!-- ADD CLASS -->
+
         <a
             href="{% url 'add_class' %}"
             class="
                 inline-flex
                 items-center
                 justify-center
+                gap-2
                 px-5
-                py-3
+                py-2.5
                 rounded-lg
                 bg-apeejay-orange
                 text-white
@@ -41,11 +92,89 @@ Students | Timetable Management System
                 transition
             "
         >
-            + Add Class
+            <span class="text-lg">+</span>
+            Add Class
         </a>
+
+        <!-- DELETE ALL -->
+
+        <form
+            method="POST"
+            action="{% url 'delete_all_classes' %}"
+            onsubmit="return confirm('Are you sure you want to delete ALL classes? This cannot be undone.');"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    border
+                    border-red-200
+                    bg-red-50
+                    text-red-600
+                    font-semibold
+                    text-sm
+                    hover:bg-red-100
+                    transition
+                "
+            >
+                🗑 Delete All
+            </button>
+
+        </form>
 
     </div>
 
+    </div>
+
+    <!-- STUDENT PAGE MESSAGES -->
+
+{% if messages %}
+    <div id="student-messages" class="mb-6 space-y-3">
+
+        {% for message in messages %}
+
+            <div
+                class="
+                    px-4 py-3
+                    rounded-lg
+                    text-sm
+                    font-medium
+                    border
+                    {% if message.tags == 'success' %}
+                        bg-green-50
+                        text-green-700
+                        border-green-200
+                    {% elif message.tags == 'error' %}
+                        bg-red-50
+                        text-red-700
+                        border-red-200
+                    {% elif message.tags == 'warning' %}
+                        bg-yellow-50
+                        text-yellow-700
+                        border-yellow-200
+                    {% else %}
+                        bg-blue-50
+                        text-blue-700
+                        border-blue-200
+                    {% endif %}
+                "
+            >
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    </div>
+{% endif %}
 
     <!-- SEARCH -->
 
@@ -135,6 +264,10 @@ Students | Timetable Management System
 
                     <tr>
 
+                        <th class="px-6 py-4 text-center text-sm font-semibold">
+                            S.No.
+                        </th>
+
                         <th class="px-6 py-4 text-left text-sm font-semibold">
                             Class Name
                         </th>
@@ -163,6 +296,12 @@ Students | Timetable Management System
                     <tr class="hover:bg-slate-50 transition">
 
 
+                           <!-- S.NO -->
+
+                        <td class="px-6 py-5 text-center font-semibold text-slate-500">
+                            {{ forloop.counter }}
+                        </td>
+                        
                         <!-- CLASS -->
 
                         <td class="px-6 py-5">
@@ -305,7 +444,7 @@ Students | Timetable Management System
                     <tr>
 
                         <td
-                            colspan="4"
+                            colspan="5"
                             class="px-6 py-16 text-center"
                         >
 

@@ -26,11 +26,22 @@ urlpatterns = [
     ),
 
     path(
+        "rooms/upload/",
+        views.upload_rooms,
+        name="upload_rooms"
+    ),
+
+    path(
         "rooms/<int:room_id>/delete/",
         views.delete_room,
         name="delete_room"
     ),
 
+    path(
+        "rooms/delete-all/",
+        views.delete_all_rooms,
+        name="delete_all_rooms"
+    ),
 
     # LABS
 
@@ -53,11 +64,22 @@ urlpatterns = [
     ),
 
     path(
+        "labs/upload/",
+        views.upload_labs,
+        name="upload_labs"
+    ),
+
+    path(
         "labs/<int:lab_id>/delete/",
         views.delete_lab,
         name="delete_lab"
     ),
 
+    path(
+        "labs/delete-all/",
+        views.delete_all_labs,
+        name="delete_all_labs"
+    ),
 
     # SUBJECTS
 
@@ -80,9 +102,21 @@ urlpatterns = [
     ),
 
     path(
+        "subjects/upload/",
+        views.upload_subjects,
+        name="upload_subjects"
+    ),
+
+    path(
         "subjects/<int:subject_id>/delete/",
         views.delete_subject,
         name="delete_subject"
+    ),
+
+    path(
+        "subjects/delete-all/",
+        views.delete_all_subjects,
+        name="delete_all_subjects"
     ),
 
 ]

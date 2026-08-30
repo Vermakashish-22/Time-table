@@ -24,9 +24,21 @@ urlpatterns = [
     ),
 
     path(
+        "upload/",
+        views.upload_teachers,
+        name="upload_teachers"
+    ),
+
+    path(
         "teachers/<int:teacher_id>/delete/",
         views.delete_teacher,
         name="delete_teacher"
+    ),
+
+    path(
+        "delete-all/",
+        views.delete_all_teachers,
+        name="delete_all_teachers"
     ),
 
 ]

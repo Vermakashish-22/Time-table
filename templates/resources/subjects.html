@@ -27,27 +27,134 @@ Subjects | Timetable Management System
         </div>
 
 
-        <a
-            href="{% url 'add_subject' %}"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-apeejay-orange text-white font-semibold text-sm hover:bg-orange-600 shadow-sm"
-        >
+                <div class="flex flex-col sm:flex-row gap-3">
 
-            <span class="text-lg">+</span>
+            <!-- UPLOAD -->
 
-            Add Subject
+            <form
+                method="POST"
+                action="{% url 'upload_subjects' %}"
+                enctype="multipart/form-data"
+                class="flex items-center gap-2"
+            >
 
-        </a>
+                {% csrf_token %}
+
+                <label
+                    for="subject-file"
+                    class="
+                        inline-flex
+                        items-center
+                        justify-center
+                        gap-2
+                        px-5
+                        py-2.5
+                        rounded-lg
+                        border
+                        border-apeejay-blue
+                        text-apeejay-blue
+                        bg-white
+                        font-semibold
+                        text-sm
+                        hover:bg-blue-50
+                        cursor-pointer
+                        transition
+                    "
+                >
+                    ↑ Upload File
+                </label>
+
+                <input
+                    id="subject-file"
+                    type="file"
+                    name="file"
+                    accept=".csv,.xlsx,.xls"
+                    class="hidden"
+                    onchange="this.form.submit()"
+                >
+
+            </form>
+
+
+            <!-- ADD SUBJECT -->
+
+            <a
+                href="{% url 'add_subject' %}"
+                class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    bg-apeejay-orange
+                    text-white
+                    font-semibold
+                    text-sm
+                    hover:bg-orange-600
+                    shadow-sm
+                    transition
+                "
+            >
+
+                <span class="text-lg">+</span>
+
+                Add Subject
+
+            </a>
+
+            <!-- DELETE ALL -->
+
+            <form
+                method="POST"
+                action="{% url 'delete_all_subjects' %}"
+                onsubmit="return confirm('Are you sure you want to delete ALL subjects? This action cannot be undone.');"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="
+                        inline-flex
+                        items-center
+                        justify-center
+                        gap-2
+                        px-5
+                        py-2.5
+                        rounded-lg
+                        border
+                        border-red-200
+                        bg-red-50
+                        text-red-600
+                        font-semibold
+                        text-sm
+                        hover:bg-red-100
+                        transition
+                    "
+                >
+
+                    🗑 Delete All
+
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
 
 
     <!-- SEARCH -->
 
-    <div class="bg-white border border-blue-100 rounded-xl p-4 mb-5 shadow-sm">
+<div class="bg-white border border-blue-100 rounded-xl p-4 mb-5 shadow-sm">
 
-        <form method="GET">
+    <form method="GET">
 
-            <div class="relative">
+        <div class="flex flex-col sm:flex-row gap-3">
+
+            <div class="relative flex-1">
 
                 <svg
                     class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"
@@ -66,20 +173,76 @@ Subjects | Timetable Management System
 
                 </svg>
 
-
                 <input
                     type="text"
                     name="search"
                     value="{{ search }}"
-                    placeholder="Search subject by name or subject code..."
-                    class="w-full pl-12 pr-4 py-3 rounded-lg border border-slate-200 bg-slate-50 text-sm outline-none focus:bg-white focus:border-apeejay-blue"
+                    placeholder="Search subject name, code or teacher..."
+                    class="
+                        w-full
+                        pl-12
+                        pr-4
+                        py-3
+                        rounded-lg
+                        border
+                        border-slate-200
+                        bg-slate-50
+                        text-sm
+                        outline-none
+                        focus:bg-white
+                        focus:border-apeejay-blue
+                    "
                 >
 
             </div>
 
-        </form>
 
-    </div>
+            <button
+                type="submit"
+                class="
+                    px-6
+                    py-3
+                    rounded-lg
+                    bg-apeejay-blue
+                    text-white
+                    font-semibold
+                    text-sm
+                    hover:opacity-90
+                    transition
+                "
+            >
+                Search
+            </button>
+
+
+            {% if search %}
+
+            <a
+                href="{% url 'subjects' %}"
+                class="
+                    px-6
+                    py-3
+                    rounded-lg
+                    border
+                    border-slate-200
+                    text-slate-600
+                    font-semibold
+                    text-sm
+                    hover:bg-slate-50
+                    transition
+                    text-center
+                "
+            >
+                Clear
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </form>
+
+</div>
 
 
     <!-- MESSAGES -->
@@ -113,6 +276,10 @@ Subjects | Timetable Management System
 
                     <tr>
 
+                        <th class="px-6 py-4 text-center w-20">
+                            S.No.
+                        </th>
+
                         <th class="px-6 py-4 text-left">
                             Subject Name
                         </th>
@@ -139,7 +306,12 @@ Subjects | Timetable Management System
                     {% for subject in subjects %}
 
                     <tr class="hover:bg-slate-50 transition">
+                        
+                        <!-- S.NO -->
 
+                        <td class="px-6 py-4 text-center text-sm text-slate-500 font-medium">
+                            {{ forloop.counter }}
+                        </td>
 
                         <!-- SUBJECT NAME -->
 

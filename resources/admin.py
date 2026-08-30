@@ -9,18 +9,21 @@ class RoomAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "capacity",
-        "location",
+        "floor",
         "is_available",
+        "allotted_to",
     )
 
     search_fields = (
         "name",
-        "location",
+        "floor",
     )
 
     list_filter = (
         "is_available",
+        "floor",
     )
+
 
 
 @admin.register(Lab)
@@ -28,17 +31,18 @@ class LabAdmin(admin.ModelAdmin):
 
     list_display = (
         "name",
+        "lab_no",
         "capacity",
-        "location",
-        "is_available",
+        "floor",
+        "available",
     )
 
     search_fields = (
         "name",
-        "location",
-        "equipment",
+        "lab_no",
     )
 
     list_filter = (
-        "is_available",
+        "available",
+        "floor",
     )

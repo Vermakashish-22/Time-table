@@ -13,10 +13,10 @@ from teacher.models import Subject
 from .models import User, PendingUser
 from django.db.models import Q
 from .models import User
+from django.db.models import Sum
 from institutions.models import College
-from teacher.views import (teachers,add_teacher,edit_teacher,delete_teacher,)
-from resources.views import (rooms,add_room,edit_room,delete_room,labs,add_lab,edit_lab,delete_lab,subjects,add_subject,edit_subject,delete_subject,)
-
+from teacher.models import Teacher
+from student.models import AcademicClass
 
 # =========================================================
 # SIGNUP
@@ -570,22 +570,19 @@ def logout_view(request):
 # DASHBOARD
 # =========================================================
 
+
+
+
 @login_required
 def dashboard(request):
 
-    college = request.user.college
+    # Total teachers from Teacher model
+    teacher_count = Teacher.objects.count()
 
-    teacher_count = User.objects.filter(
-        college=college,
-        role="teacher"
-    ).count()
+    # Total academic classes
+    student_count = AcademicClass.objects.count()
 
-    student_count = User.objects.filter(
-        college=college,
-        role="student"
-    ).count()
-
-    # Change this later when you create your Timetable model
+    # Timetable count for now
     timetable_count = 0
 
     return render(
@@ -598,13 +595,14 @@ def dashboard(request):
         }
     )
 
+
 @login_required
 def timetables(request):
+
     return render(
         request,
         "dashboard/timetables.html"
     )
-
 
 
 @login_required

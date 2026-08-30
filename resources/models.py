@@ -13,8 +13,8 @@ class Room(models.Model):
         default=0
     )
 
-    location = models.CharField(
-        max_length=150,
+    floor = models.CharField(
+        max_length=50,
         blank=True
     )
 
@@ -40,27 +40,27 @@ class Room(models.Model):
         return self.name
 
 
+
 class Lab(models.Model):
 
     name = models.CharField(
+        max_length=100
+    )
+
+    lab_no = models.CharField(
         max_length=100,
-        unique=True
+        default=""
     )
 
     capacity = models.PositiveIntegerField(
         default=0
     )
 
-    location = models.CharField(
-        max_length=150,
-        blank=True
+    floor = models.IntegerField(
+        default=0
     )
 
-    equipment = models.TextField(
-        blank=True
-    )
-
-    is_available = models.BooleanField(
+    available = models.BooleanField(
         default=True
     )
 

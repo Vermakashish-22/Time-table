@@ -25,6 +25,55 @@ Rooms | Timetable Management System
 
         </div>
 
+        <div class="flex flex-col sm:flex-row gap-3">
+        <!-- UPLOAD -->
+
+        <form
+            method="POST"
+            action="{% url 'upload_rooms' %}"
+            enctype="multipart/form-data"
+            class="flex items-center"
+        >
+
+            {% csrf_token %}
+
+            <label
+                for="room-file"
+                class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    border
+                    border-apeejay-blue
+                    text-apeejay-blue
+                    bg-white
+                    font-semibold
+                    text-sm
+                    hover:bg-blue-50
+                    cursor-pointer
+                    transition
+                "
+            >
+                ↑ Upload File
+            </label>
+
+            <input
+                id="room-file"
+                type="file"
+                name="file"
+                accept=".csv,.xlsx,.xls"
+                class="hidden"
+                onchange="this.form.submit()"
+            >
+
+        </form>
+
+
+        <!-- ADD ROOM -->
 
         <a
             href="{% url 'add_room' %}"
@@ -51,6 +100,42 @@ Rooms | Timetable Management System
             Add Room
 
         </a>
+
+        <!-- DELETE ALL -->
+
+        <form
+            method="POST"
+            action="{% url 'delete_all_rooms' %}"
+            onsubmit="return confirm('Are you sure you want to delete all rooms?');"
+        >
+
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="
+                    inline-flex
+                    items-center
+                    justify-center
+                    gap-2
+                    px-5
+                    py-2.5
+                    rounded-lg
+                    border
+                    border-red-200
+                    text-red-600
+                    bg-white
+                    font-semibold
+                    text-sm
+                    hover:bg-red-50
+                    transition
+                "
+            >
+                🗑 Delete All
+            </button>
+
+        </form>
+        </div>
 
     </div>
 
@@ -151,6 +236,10 @@ Rooms | Timetable Management System
                         </th>
 
                         <th class="px-5 py-4">
+                            S.No.
+                        </th>
+
+                        <th class="px-5 py-4">
                             Room Name
                         </th>
 
@@ -195,6 +284,12 @@ Rooms | Timetable Management System
 
                             </td>
 
+                             <!-- S.NO. -->
+
+                            <td class="px-5 py-4 font-medium text-slate-500">
+                                {{ forloop.counter }}
+                            </td>
+
 
                             <td class="px-5 py-4 font-semibold text-slate-800">
                                 {{ room.name }}
@@ -207,7 +302,7 @@ Rooms | Timetable Management System
 
 
                             <td class="px-5 py-4 text-slate-600">
-                                {{ room.location|default:"-" }}
+                                {{ room.floor|default:"-" }}
                             </td>
 
                             <td class="px-5 py-4">
@@ -268,6 +363,7 @@ Rooms | Timetable Management System
                                 {% endif %}
                             </td>
 
+                            <!-- ACTION -->
 
                             <td class="px-5 py-4 text-center">
 
@@ -299,7 +395,7 @@ Rooms | Timetable Management System
                         <tr>
 
                             <td
-                                colspan="6"
+                                colspan="8"
                                 class="px-5 py-16 text-center"
                             >
 

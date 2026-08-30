@@ -1,13 +1,24 @@
 from django.db import models
-
+from student.models import AcademicClass
 
 class Subject(models.Model):
 
-    name = models.CharField(max_length=150)
+    name = models.CharField(
+        max_length=150
+    )
 
     code = models.CharField(
-        max_length=50,
-        unique=True
+        max_length=100,
+    )
+
+    department = models.CharField(
+        max_length=100,
+        blank=True,
+        null=True
+    )
+
+    lecture_load = models.PositiveIntegerField(
+        default=0
     )
 
     teacher = models.ForeignKey(
@@ -20,21 +31,6 @@ class Subject(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.code})"
-
-
-class AcademicClass(models.Model):
-
-    name = models.CharField(
-        max_length=100,
-        unique=True
-    )
-
-    student_count = models.PositiveIntegerField(
-        default=0
-    )
-
-    def __str__(self):
-        return self.name
 
 
 class Teacher(models.Model):
