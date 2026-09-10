@@ -1,0 +1,204 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Select Class | Timetable Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+    <!-- HEADER -->
+
+    <div class="mb-8">
+
+        <a
+            href="{% url 'timetables' %}"
+            class="text-sm text-apeejay-blue hover:underline"
+        >
+            ← Back to Timetables
+        </a>
+
+        <h1 class="text-3xl font-bold text-apeejay-blue mt-4">
+            Create New Timetable
+        </h1>
+
+        <p class="text-slate-500 mt-1">
+            Select the academic class for which you want to
+            generate the timetable.
+        </p>
+
+    </div>
+
+
+    <!-- MODE -->
+
+    <div class="
+        bg-white
+        border
+        border-blue-100
+        rounded-2xl
+        p-6
+        shadow-sm
+        mb-6
+    ">
+
+        <p class="text-sm text-slate-500">
+            Generation Mode
+        </p>
+
+        {% if mode == "manual" %}
+
+            <div class="flex items-center gap-3 mt-2">
+
+                <div class="
+                    w-10 h-10
+                    rounded-xl
+                    bg-orange-50
+                    text-apeejay-orange
+                    flex items-center justify-center
+                ">
+                    ✎
+                </div>
+
+                <div>
+                    <h2 class="font-bold text-slate-900">
+                        Manual Generation
+                    </h2>
+
+                    <p class="text-sm text-slate-500">
+                        You will manually assign subjects,
+                        teachers and rooms.
+                    </p>
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="flex items-center gap-3 mt-2">
+
+                <div class="
+                    w-10 h-10
+                    rounded-xl
+                    bg-blue-100
+                    text-apeejay-blue
+                    flex items-center justify-center
+                ">
+                    ⚡
+                </div>
+
+                <div>
+                    <h2 class="font-bold text-slate-900">
+                        Automatic Generation
+                    </h2>
+
+                    <p class="text-sm text-slate-500">
+                        The system will automatically generate
+                        the timetable using the available data.
+                    </p>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CLASS SELECTION -->
+
+    <div class="
+        bg-white
+        border
+        border-blue-100
+        rounded-2xl
+        shadow-sm
+        overflow-hidden
+    ">
+
+        <div class="p-6 border-b border-slate-100">
+
+            <h2 class="text-xl font-bold text-slate-900">
+                Select Academic Class
+            </h2>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Choose an existing class from your database.
+            </p>
+
+        </div>
+
+
+        <div class="p-6">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                {% for academic_class in classes %}
+
+                    <a
+                        href="{% url 'timetable_subjects' academic_class.id %}?mode={{ mode }}"
+                        class="
+                            group
+                            border
+                            border-slate-200
+                            rounded-xl
+                            p-5
+                            hover:border-apeejay-blue
+                            hover:bg-blue-50
+                            hover:shadow-sm
+                            transition
+                        "
+                    >
+
+                        <div class="flex items-center justify-between">
+
+                            <div>
+
+                                <h3 class="
+                                    font-semibold
+                                    text-slate-800
+                                    group-hover:text-apeejay-blue
+                                ">
+                                    {{ academic_class.name }}
+                                </h3>
+
+                                <p class="text-sm text-slate-400 mt-1">
+                                    {{ academic_class.student_count }} students
+                                </p>
+
+                            </div>
+
+                            <span class="
+                                text-slate-300
+                                group-hover:text-apeejay-blue
+                                text-xl
+                            ">
+                                →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="col-span-full text-center py-12">
+
+                        <p class="text-slate-500">
+                            No academic classes have been added yet.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

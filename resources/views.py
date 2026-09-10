@@ -1096,10 +1096,7 @@ def subjects(request):
 
     search = request.GET.get("search", "").strip()
 
-    subjects = Subject.objects.select_related(
-        "teacher",
-        "teacher__department"
-    )
+    subjects = Subject.objects.all().order_by("name")
 
     if search:
         subjects = subjects.filter(

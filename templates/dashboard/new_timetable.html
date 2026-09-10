@@ -1,0 +1,2020 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Create Timetable | Timetable Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="timetable-page">
+
+    <!-- ========================================================= -->
+    <!-- PAPER-STYLE TIMETABLE HEADER -->
+    <!-- ========================================================= -->
+
+    <div class="timetable-header">
+
+        <div class="back-row">
+            <a href="{% url 'timetable_subjects' academic_class.id %}?mode={{ mode }}"
+               class="back-link">
+                ← Back to Subjects
+            </a>
+        </div>
+
+        <div class="institution-heading">
+            <h1>Apeejay Institute of Management &amp; Engineering Technical Campus, Jalandhar</h1>
+            <p>School of Engineering &amp; Technology</p>
+        </div>
+
+        <div class="timetable-title">
+            <span>Time Table</span>
+        </div>
+
+        <div class="programme-row">
+            <div class="programme">
+                <strong>Programme :</strong> {{ academic_class.name }}
+            </div>
+
+            <div class="class-in-charge">
+                <strong>Class In charge :</strong>
+                <span>—</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- TIMETABLE GRID -->
+    <!-- ========================================================= -->
+
+
+    <div class="lecture-slots-label">
+        <span>Lecture Slots</span>
+        <small>Drag any subject below into a lecture slot.</small>
+    </div>
+
+    <div class="table-scroll">
+
+        <table class="timetable-table manual-slots-table">
+
+            <!-- FIRST TIME-SLOT HEADER -->
+            <thead>
+                <tr>
+                    <th class="day-column"></th>
+                    <th>09:45-10:35</th>
+                    <th>10:35-11:25</th>
+                    <th>11:25-12:15</th>
+                    <th>12:15-01:05</th>
+                    <th class="break-header">01:05-01:45</th>
+                    <th>01:45-02:35</th>
+                    <th>02:35-03:25</th>
+                    <th>03:25-04:15</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- MONDAY -->
+                <tr>
+                    <td class="day-cell">MONDAY</td>
+
+                    <td class="timetable-cell" data-day="Monday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Monday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Monday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Monday" data-period="12:15-01:05">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+
+                    <td class="break-cell" rowspan="5">
+                        <div>B<br>R<br>E<br>A<br>K</div>
+                    </td>
+
+                    <td class="timetable-cell" data-day="Monday" data-period="01:45-02:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Monday" data-period="02:35-03:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Monday" data-period="03:25-04:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                </tr>
+
+                <!-- TUESDAY -->
+                <tr>
+                    <td class="day-cell">TUESDAY</td>
+
+                    <td class="timetable-cell" data-day="Tuesday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="12:15-01:05">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="01:45-02:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="02:35-03:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Tuesday" data-period="03:25-04:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                </tr>
+
+                <!-- WEDNESDAY -->
+                <tr>
+                    <td class="day-cell">WEDNESDAY</td>
+
+                    <td class="timetable-cell" data-day="Wednesday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="12:15-01:05">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="01:45-02:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="02:35-03:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Wednesday" data-period="03:25-04:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                </tr>
+
+                <!-- THURSDAY -->
+                <tr>
+                    <td class="day-cell">THURSDAY</td>
+
+                    <td class="timetable-cell" data-day="Thursday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="12:15-01:05">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="01:45-02:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="02:35-03:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Thursday" data-period="03:25-04:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                </tr>
+
+                <!-- FRIDAY -->
+                <tr>
+                    <td class="day-cell">FRIDAY</td>
+
+                    <td class="timetable-cell" data-day="Friday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="12:15-01:05">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="01:45-02:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="02:35-03:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Friday" data-period="03:25-04:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                </tr>
+
+                <!-- SECOND TIME-SLOT HEADER FOR SATURDAY -->
+                <tr class="saturday-header">
+                    <th></th>
+                    <th>09:45-10:35</th>
+                    <th>10:35-11:25</th>
+                    <th>11:25-12:15</th>
+                    <th>12:15-12:30</th>
+                    <th>12:30-01:20</th>
+                    <th>01:20-02:10</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+
+                <!-- SATURDAY -->
+                <tr>
+                    <td class="day-cell">SATURDAY</td>
+
+                    <td class="timetable-cell" data-day="Saturday" data-period="09:45-10:35">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Saturday" data-period="10:35-11:25">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Saturday" data-period="11:25-12:15">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Saturday" data-period="12:15-12:30">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Saturday" data-period="12:30-01:20">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+                    <td class="timetable-cell" data-day="Saturday" data-period="01:20-02:10">
+                        <div class="timetable-slot"><span>Drop subject here</span></div>
+                    </td>
+
+                    <td class="unused-cell"></td>
+                    <td class="unused-cell"></td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- SUBJECTS TABLE — DIRECTLY BELOW TIMETABLE -->
+    <!-- ========================================================= -->
+
+    <section class="subjects-section">
+
+        <div class="subjects-heading">
+            <h2>Subjects</h2>
+            <span>{{ subjects|length }} Subjects</span>
+        </div>
+
+        {% if subjects %}
+
+        <div class="subject-table-scroll">
+
+            <table class="subject-table">
+
+                <thead>
+                    <tr>
+                        <th class="subject-code-col">Subject Code</th>
+                        <th>Subject Name</th>
+                        <th>Professor In Charge</th>
+                        <th class="room-col">ROOM</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for subject in subjects %}
+                    <tr
+                        class="subject-list-card"
+                        draggable="true"
+                        data-subject-id="{{ subject.id }}"
+                        data-subject-name="{{ subject.name }}"
+                    >
+
+                        <td class="subject-code">
+                            {% if subject.code %}
+                                {{ subject.code }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td class="subject-name">
+                            {{ subject.name }}
+                        </td>
+
+                        <td class="professor-name">
+                            {% if subject.teacher %}
+                                {{ subject.teacher.name }}
+                            {% elif subject.teachers.all %}
+                                {% for teacher in subject.teachers.all %}
+                                    {{ teacher.name }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td class="room-name">
+                            —
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-subjects">
+            <div class="empty-icon">!</div>
+            <h3>No Subjects Assigned</h3>
+            <p>No subjects are available for this timetable.</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ========================================================= -->
+    <!-- ACTIONS -->
+    <!-- ========================================================= -->
+
+    <div class="actions">
+
+        <a
+            href="{% url 'timetable_subjects' academic_class.id %}?mode={{ mode }}"
+            class="back-button"
+        >
+            ← Back
+        </a>
+
+        <button
+            type="button"
+            id="save-timetable"
+            class="save-button"
+        >
+            Save Timetable
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- REFERENCE-STYLE DESIGN -->
+<!-- ========================================================= -->
+
+<style>
+
+    .timetable-page {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 18px 18px 35px;
+        color: #111827;
+        background: #ffffff;
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+
+    /* --------------------------------------------------------- */
+    /* HEADER */
+    /* --------------------------------------------------------- */
+
+    .back-row {
+        margin-bottom: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .back-link {
+        color: #0866d8;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    .institution-heading {
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 7px;
+    }
+
+    .institution-heading h1 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.15;
+        font-weight: 700;
+        color: #111111;
+    }
+
+    .institution-heading p {
+        margin: 5px 0 0;
+        font-size: 20px;
+        line-height: 1.1;
+        color: #111111;
+    }
+
+    .timetable-title {
+        border: 1px solid #777777;
+        border-bottom: 0;
+        margin-top: 25px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .timetable-title span {
+        font-size: 29px;
+        line-height: 1;
+        font-weight: 700;
+    }
+
+    .programme-row {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        border: 1px solid #777777;
+        min-height: 40px;
+    }
+
+    .programme,
+    .class-in-charge {
+        display: flex;
+        align-items: center;
+        padding: 7px 12px;
+        font-size: 16px;
+        line-height: 1.15;
+    }
+
+    .class-in-charge {
+        border-left: 1px solid #777777;
+        justify-content: center;
+        text-align: center;
+    }
+
+
+    /* --------------------------------------------------------- */
+    /* TIMETABLE */
+    /* --------------------------------------------------------- */
+
+    .lecture-slots-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .lecture-slots-label span {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .lecture-slots-label small {
+        font-size: 11px;
+        color: #6b7280;
+    }
+
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 18px;
+    }
+
+    .timetable-table {
+        width: 100%;
+        min-width: 1000px;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .timetable-table th,
+    .timetable-table td {
+        border: 1px solid #777777;
+        vertical-align: middle;
+    }
+
+    .timetable-table th {
+        height: 31px;
+        padding: 5px 4px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 700;
+        background: #ffffff;
+        color: #111111;
+        white-space: nowrap;
+    }
+
+    .timetable-table .day-column {
+        width: 125px;
+    }
+
+    .timetable-table .period-column {
+        width: auto;
+    }
+
+    .day-cell {
+        width: 125px;
+        padding: 7px 5px;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+        background: #ffffff;
+    }
+
+    .timetable-cell {
+        height: 42px;
+        padding: 2px;
+        text-align: center;
+        background: #ffffff;
+        transition: background-color 0.15s ease;
+    }
+
+    .timetable-slot {
+        min-height: 38px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px;
+        box-sizing: border-box;
+        color: #777777;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 12px;
+        text-align: center;
+        border: 1px dashed #d7dce2;
+        background: #ffffff;
+        border-radius: 2px;
+    }
+
+    .slot-placeholder {
+        opacity: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10px;
+        color: #6b7280;
+    }
+
+    .timetable-cell:hover .slot-placeholder,
+    .timetable-cell.drag-over .slot-placeholder {
+        opacity: 0.75;
+    }
+
+    .timetable-cell.drag-over {
+        background: #eef6ff;
+    }
+
+    .timetable-cell.drag-over .timetable-slot {
+        border-color: #1d5fa7;
+        background: #eef6ff;
+    }
+
+    .timetable-slot.filled {
+        min-height: 38px;
+        border: 1px solid transparent;
+        background: #ffffff;
+        color: #111111;
+    }
+
+    .timetable-slot.filled p {
+        margin: 0;
+    }
+
+    .timetable-slot.filled p:first-child {
+        font-family: Georgia, "Times New Roman", serif;
+        color: #111111 !important;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .timetable-slot.filled p:last-child {
+        display: none;
+    }
+
+    .timetable-slot.filled {
+        border: 0;
+        background: #fff;
+    }
+
+
+
+    .lecture-slots-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 0 5px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .lecture-slots-label small {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        color: #666;
+    }
+
+    .manual-slots-table th,
+    .manual-slots-table td {
+        border: 1px solid #777;
+    }
+
+    .manual-slots-table {
+        table-layout: fixed;
+    }
+
+    .manual-slots-table .day-column {
+        width: 125px;
+    }
+
+    .manual-slots-table th {
+        height: 28px;
+        padding: 4px 3px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .manual-slots-table .day-cell {
+        width: 125px;
+        height: 32px;
+        padding: 4px;
+        font-size: 15px;
+    }
+
+    .manual-slots-table .timetable-cell {
+        height: 40px;
+        padding: 1px;
+    }
+
+    .manual-slots-table .timetable-slot {
+        min-height: 35px;
+        border: 1px dashed transparent;
+        padding: 2px;
+        font-size: 11px;
+    }
+
+    .manual-slots-table .break-cell {
+        width: 60px;
+        padding: 0;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.65;
+        background: #fff;
+    }
+
+    .manual-slots-table .break-cell div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .manual-slots-table .saturday-header th {
+        height: 27px;
+        font-size: 13px;
+        background: #fff;
+    }
+
+    .manual-slots-table .unused-cell {
+        background: #fff;
+    }
+
+
+    /* --------------------------------------------------------- */
+    /* SUBJECTS */
+    /* --------------------------------------------------------- */
+
+    .subjects-section {
+        margin-top: 18px;
+    }
+
+    .subjects-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid #777777;
+        border-bottom: 0;
+        min-height: 38px;
+        padding: 5px 12px;
+        box-sizing: border-box;
+    }
+
+    .subjects-heading h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .subjects-heading span {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        color: #555555;
+    }
+
+    .subject-table-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .subject-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+    .subject-table th,
+    .subject-table td {
+        border: 1px solid #777777;
+    }
+
+    .subject-table th {
+        padding: 7px 10px;
+        text-align: left;
+        font-size: 15px;
+        font-weight: 700;
+        background: #ffffff;
+        color: #111111;
+    }
+
+    .subject-table td {
+        padding: 5px 10px;
+        height: 25px;
+        font-size: 14px;
+        line-height: 1.15;
+        background: #ffffff;
+    }
+
+    .subject-code-col {
+        width: 165px;
+    }
+
+    .room-col {
+        width: 150px;
+        text-align: center !important;
+    }
+
+    .subject-code {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .subject-name {
+        text-align: left;
+    }
+
+    .professor-name {
+        text-align: left;
+    }
+
+    .room-name {
+        text-align: center;
+    }
+
+    .subject-list-card {
+        cursor: grab;
+        transition: background-color 0.12s ease;
+    }
+
+    .subject-list-card:hover {
+        background: #f8fbff;
+    }
+
+    .subject-list-card:active {
+        cursor: grabbing;
+    }
+
+    .subject-list-card.dragging {
+        opacity: 0.45;
+    }
+
+    .empty-subjects {
+        border: 1px solid #777777;
+        padding: 35px 20px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff7ed;
+        color: #ea580c;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+    }
+
+    .empty-subjects h3 {
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .empty-subjects p {
+        margin: 5px 0 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        color: #666666;
+    }
+
+
+    /* --------------------------------------------------------- */
+    /* BUTTONS */
+    /* --------------------------------------------------------- */
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .back-button,
+    .save-button {
+        min-height: 38px;
+        padding: 8px 18px;
+        box-sizing: border-box;
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .back-button {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+    }
+
+    .save-button {
+        border: 1px solid #1d5fa7;
+        background: #1d5fa7;
+        color: #ffffff;
+    }
+
+    .save-button:hover {
+        opacity: 0.92;
+    }
+
+
+    /* --------------------------------------------------------- */
+    /* RESPONSIVE */
+    /* --------------------------------------------------------- */
+
+    @media (max-width: 900px) {
+
+        .timetable-page {
+            padding: 14px 10px 30px;
+        }
+
+        .institution-heading h1 {
+            font-size: 22px;
+        }
+
+        .institution-heading p {
+            font-size: 17px;
+        }
+
+        .timetable-title span {
+            font-size: 25px;
+        }
+
+        .programme-row {
+            grid-template-columns: 1fr;
+        }
+
+        .class-in-charge {
+            border-left: 0;
+            border-top: 1px solid #777777;
+            justify-content: flex-start;
+        }
+    }
+
+
+.manual-slots-table th,.manual-slots-table td{border:1px solid #777;vertical-align:middle}.manual-slots-table th{height:31px;padding:5px 3px;text-align:center;font-size:14px;font-weight:700;background:#fff;white-space:nowrap}.manual-slots-table .day-column{width:125px}.manual-slots-table .day-cell{width:125px;padding:7px 4px;text-align:center;font-size:15px;font-weight:700;white-space:nowrap}.manual-slots-table .timetable-cell{height:43px;padding:2px;text-align:center;background:#fff}.manual-slots-table .timetable-slot{min-height:38px;width:100%;display:flex;align-items:center;justify-content:center;padding:2px;box-sizing:border-box;font-size:13px}.manual-slots-table .timetable-slot span{opacity:.35;font-family:Arial,sans-serif;font-size:10px}.manual-slots-table .break-cell{font-size:15px;font-weight:700;letter-spacing:2px}.manual-slots-table .break-cell div{writing-mode:vertical-rl;text-orientation:upright;margin:auto}.manual-slots-table .second-header th{height:27px;font-size:13px}.manual-slots-table .timetable-cell.drag-over{background:#eef6ff}.manual-slots-table .timetable-cell.drag-over .timetable-slot{outline:1px dashed #1d5fa7;background:#eef6ff}
+</style>
+
+
+<style>
+/* =========================================================
+   SINGLE-SCREEN TIMETABLE MODE
+   Keeps the complete timetable visible without page scrolling.
+   ========================================================= */
+
+html:has(.timetable-page),
+body:has(.timetable-page) {
+    overflow: hidden !important;
+}
+
+.timetable-page {
+    width: 100%;
+    max-width: 1280px;
+    height: calc(100vh - 105px);
+    min-height: 620px;
+    margin: 0 auto;
+    padding: 10px 14px 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Compact top area */
+.timetable-page .back-row {
+    margin-bottom: 4px;
+}
+
+.timetable-page .back-link {
+    font-size: 13px;
+}
+
+.timetable-page .institution-heading {
+    margin-bottom: 4px;
+}
+
+.timetable-page .institution-heading h1 {
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.05;
+}
+
+.timetable-page .institution-heading p {
+    margin-top: 3px;
+    font-size: clamp(16px, 1.5vw, 20px);
+}
+
+/* Compact title/programme */
+.timetable-page .timetable-title {
+    margin-top: 10px;
+    height: 34px;
+}
+
+.timetable-page .timetable-title span {
+    font-size: 25px;
+}
+
+.timetable-page .programme-row {
+    min-height: 34px;
+    height: 34px;
+}
+
+.timetable-page .programme,
+.timetable-page .class-in-charge {
+    padding: 4px 10px;
+    font-size: 14px;
+}
+
+/* Lecture slots */
+.timetable-page .lecture-slots-label {
+    margin: 3px 0 3px;
+    font-size: 14px;
+}
+
+.timetable-page .lecture-slots-label small {
+    font-size: 10px;
+}
+
+.timetable-page .table-scroll {
+    margin-top: 0;
+    overflow: hidden;
+}
+
+.timetable-page .manual-slots-table {
+    width: 100%;
+    min-width: 0;
+}
+
+.timetable-page .manual-slots-table th {
+    height: 27px;
+    padding: 3px 2px;
+    font-size: 13px;
+}
+
+.timetable-page .manual-slots-table .day-cell {
+    width: 105px;
+    height: 31px;
+    padding: 3px 2px;
+    font-size: 13px;
+}
+
+.timetable-page .manual-slots-table .timetable-cell {
+    height: 36px;
+    padding: 1px;
+}
+
+.timetable-page .manual-slots-table .timetable-slot {
+    min-height: 31px;
+    padding: 1px;
+    font-size: 11px;
+}
+
+.timetable-page .manual-slots-table .break-cell {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* Subjects immediately below timetable */
+.timetable-page .subjects-section {
+    margin-top: 10px;
+}
+
+.timetable-page .subjects-heading {
+    min-height: 31px;
+    height: 31px;
+    padding: 3px 10px;
+}
+
+.timetable-page .subjects-heading h2 {
+    font-size: 16px;
+}
+
+.timetable-page .subjects-heading span {
+    font-size: 11px;
+}
+
+.timetable-page .subject-table {
+    width: 100%;
+}
+
+.timetable-page .subject-table th {
+    padding: 4px 8px;
+    height: 25px;
+    font-size: 13px;
+}
+
+.timetable-page .subject-table td {
+    padding: 3px 8px;
+    height: 22px;
+    font-size: 12px;
+    line-height: 1.05;
+}
+
+.timetable-page .subject-code-col {
+    width: 150px;
+}
+
+.timetable-page .room-col {
+    width: 120px;
+}
+
+/* Compact action buttons */
+.timetable-page .actions {
+    margin-top: 8px;
+    gap: 7px;
+}
+
+.timetable-page .back-button,
+.timetable-page .save-button {
+    min-height: 32px;
+    padding: 6px 15px;
+    font-size: 12px;
+}
+
+/* Empty state stays compact */
+.timetable-page .empty-subjects {
+    padding: 18px 15px;
+}
+
+/* For shorter laptop screens, compress vertically a little more */
+@media (max-height: 800px) {
+    .timetable-page {
+        height: calc(100vh - 90px);
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .timetable-page .institution-heading h1 {
+        font-size: 22px;
+    }
+
+    .timetable-page .institution-heading p {
+        font-size: 16px;
+    }
+
+    .timetable-page .timetable-title {
+        margin-top: 6px;
+        height: 30px;
+    }
+
+    .timetable-page .timetable-title span {
+        font-size: 22px;
+    }
+
+    .timetable-page .programme-row {
+        height: 30px;
+        min-height: 30px;
+    }
+
+    .timetable-page .programme,
+    .timetable-page .class-in-charge {
+        font-size: 13px;
+        padding: 3px 8px;
+    }
+
+    .timetable-page .manual-slots-table th {
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .timetable-page .manual-slots-table .day-cell {
+        height: 27px;
+        font-size: 12px;
+    }
+
+    .timetable-page .manual-slots-table .timetable-cell {
+        height: 31px;
+    }
+
+    .timetable-page .manual-slots-table .timetable-slot {
+        min-height: 27px;
+    }
+
+    .timetable-page .subjects-section {
+        margin-top: 7px;
+    }
+
+    .timetable-page .subject-table th {
+        height: 22px;
+        padding: 2px 7px;
+        font-size: 12px;
+    }
+
+    .timetable-page .subject-table td {
+        height: 19px;
+        padding: 2px 7px;
+        font-size: 11px;
+    }
+
+    .timetable-page .actions {
+        margin-top: 5px;
+    }
+}
+
+/* Very short screens */
+@media (max-height: 700px) {
+    .timetable-page {
+        height: calc(100vh - 75px);
+        min-height: 0;
+        padding: 4px 10px;
+    }
+
+    .timetable-page .back-row {
+        margin-bottom: 2px;
+    }
+
+    .timetable-page .institution-heading h1 {
+        font-size: 19px;
+    }
+
+    .timetable-page .institution-heading p {
+        font-size: 14px;
+    }
+
+    .timetable-page .timetable-title {
+        height: 27px;
+        margin-top: 4px;
+    }
+
+    .timetable-page .timetable-title span {
+        font-size: 19px;
+    }
+
+    .timetable-page .programme-row {
+        height: 27px;
+        min-height: 27px;
+    }
+
+    .timetable-page .programme,
+    .timetable-page .class-in-charge {
+        font-size: 11px;
+        padding: 2px 6px;
+    }
+
+    .timetable-page .lecture-slots-label {
+        margin: 1px 0;
+        font-size: 12px;
+    }
+
+    .timetable-page .manual-slots-table th {
+        height: 20px;
+        font-size: 10px;
+    }
+
+    .timetable-page .manual-slots-table .day-cell {
+        height: 23px;
+        font-size: 10px;
+    }
+
+    .timetable-page .manual-slots-table .timetable-cell {
+        height: 26px;
+    }
+
+    .timetable-page .manual-slots-table .timetable-slot {
+        min-height: 22px;
+        font-size: 9px;
+    }
+
+    .timetable-page .subjects-heading {
+        height: 25px;
+        min-height: 25px;
+    }
+
+    .timetable-page .subjects-heading h2 {
+        font-size: 13px;
+    }
+
+    .timetable-page .subject-table th {
+        height: 18px;
+        padding: 1px 5px;
+        font-size: 10px;
+    }
+
+    .timetable-page .subject-table td {
+        height: 16px;
+        padding: 1px 5px;
+        font-size: 9px;
+    }
+
+    .timetable-page .actions {
+        margin-top: 3px;
+    }
+
+    .timetable-page .back-button,
+    .timetable-page .save-button {
+        min-height: 26px;
+        padding: 4px 10px;
+        font-size: 10px;
+    }
+}
+</style>
+
+
+<style>
+/* =========================================================
+   FINAL SINGLE-VIEW TIMETABLE
+   All timetable days + slots + subjects stay inside viewport.
+   ========================================================= */
+
+html:has(.timetable-page),
+body:has(.timetable-page) {
+    overflow: hidden !important;
+}
+
+.timetable-page {
+    width: 100%;
+    max-width: 1280px;
+    height: calc(100vh - 105px);
+    min-height: 0 !important;
+    margin: 0 auto;
+    padding: 7px 14px 7px;
+    box-sizing: border-box;
+    overflow: hidden !important;
+}
+
+/* HEADER */
+.timetable-page .back-row {
+    margin: 0 0 3px;
+}
+
+.timetable-page .back-link {
+    font-size: 12px;
+}
+
+.timetable-page .institution-heading {
+    margin: 0 0 4px;
+}
+
+.timetable-page .institution-heading h1 {
+    margin: 0;
+    font-size: clamp(20px, 1.75vw, 27px);
+    line-height: 1.03;
+}
+
+.timetable-page .institution-heading p {
+    margin: 2px 0 0;
+    font-size: clamp(14px, 1.3vw, 18px);
+    line-height: 1;
+}
+
+.timetable-page .timetable-title {
+    height: 31px !important;
+    min-height: 31px !important;
+    margin-top: 7px !important;
+}
+
+.timetable-page .timetable-title span {
+    font-size: 23px;
+}
+
+.timetable-page .programme-row {
+    height: 31px !important;
+    min-height: 31px !important;
+}
+
+.timetable-page .programme,
+.timetable-page .class-in-charge {
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+}
+
+/* LECTURE LABEL */
+.timetable-page .lecture-slots-label {
+    height: 23px;
+    margin: 2px 0 2px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px !important;
+}
+
+.timetable-page .lecture-slots-label small {
+    font-size: 10px !important;
+}
+
+/* TIMETABLE */
+.timetable-page .table-scroll {
+    width: 100%;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+.timetable-page .manual-slots-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.timetable-page .manual-slots-table th,
+.timetable-page .manual-slots-table td {
+    box-sizing: border-box;
+    border: 1px solid #777 !important;
+}
+
+/* Time header */
+.timetable-page .manual-slots-table thead tr {
+    height: 25px !important;
+}
+
+.timetable-page .manual-slots-table thead th {
+    height: 25px !important;
+    padding: 2px 1px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+}
+
+/* Day rows */
+.timetable-page .manual-slots-table tbody tr:not(.saturday-header) {
+    height: 43px !important;
+}
+
+.timetable-page .manual-slots-table tbody tr:not(.saturday-header) td {
+    height: 43px !important;
+}
+
+.timetable-page .manual-slots-table .day-cell {
+    width: 105px !important;
+    height: 43px !important;
+    padding: 2px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+}
+
+.timetable-page .manual-slots-table .timetable-cell {
+    height: 43px !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+}
+
+.timetable-page .manual-slots-table .timetable-slot {
+    width: 100%;
+    min-height: 41px !important;
+    height: 41px !important;
+    padding: 1px !important;
+    border: 1px dashed transparent !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px !important;
+    line-height: 1 !important;
+    box-sizing: border-box;
+}
+
+/* Hide placeholder text so the cells look like the reference.
+   Drag/drop behavior is unchanged. */
+.timetable-page .manual-slots-table .timetable-slot > span {
+    display: none !important;
+}
+
+/* Break */
+.timetable-page .manual-slots-table .break-cell {
+    width: 55px !important;
+    padding: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Saturday header */
+.timetable-page .manual-slots-table .saturday-header {
+    height: 22px !important;
+}
+
+.timetable-page .manual-slots-table .saturday-header th {
+    height: 22px !important;
+    padding: 1px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+}
+
+/* Saturday */
+.timetable-page .manual-slots-table tr:last-child {
+    height: 40px !important;
+}
+
+.timetable-page .manual-slots-table tr:last-child td {
+    height: 40px !important;
+}
+
+.timetable-page .manual-slots-table tr:last-child .day-cell {
+    height: 40px !important;
+}
+
+.timetable-page .manual-slots-table tr:last-child .timetable-cell {
+    height: 40px !important;
+}
+
+.timetable-page .manual-slots-table tr:last-child .timetable-slot {
+    min-height: 38px !important;
+    height: 38px !important;
+}
+
+/* Filled subject */
+.timetable-page .timetable-slot.filled {
+    min-height: 41px !important;
+    height: 41px !important;
+    border: 0 !important;
+    background: #fff !important;
+}
+
+.timetable-page .timetable-slot.filled p:first-child {
+    margin: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.05 !important;
+    font-weight: 700;
+}
+
+.timetable-page .timetable-slot.filled p:last-child {
+    display: none !important;
+}
+
+/* SUBJECTS */
+.timetable-page .subjects-section {
+    margin-top: 7px !important;
+}
+
+.timetable-page .subjects-heading {
+    height: 27px !important;
+    min-height: 27px !important;
+    padding: 2px 9px !important;
+}
+
+.timetable-page .subjects-heading h2 {
+    font-size: 14px !important;
+    line-height: 1;
+}
+
+.timetable-page .subjects-heading span {
+    font-size: 10px !important;
+}
+
+.timetable-page .subject-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.timetable-page .subject-table th {
+    height: 23px !important;
+    padding: 2px 7px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+}
+
+.timetable-page .subject-table td {
+    height: 20px !important;
+    padding: 2px 7px !important;
+    font-size: 10.5px !important;
+    line-height: 1 !important;
+}
+
+.timetable-page .subject-code-col {
+    width: 155px !important;
+}
+
+.timetable-page .room-col {
+    width: 110px !important;
+}
+
+/* ACTIONS */
+.timetable-page .actions {
+    margin-top: 5px !important;
+    gap: 6px !important;
+}
+
+.timetable-page .back-button,
+.timetable-page .save-button {
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 4px 13px !important;
+    font-size: 11px !important;
+}
+
+/* =========================================================
+   Laptop / short viewport compression
+   ========================================================= */
+
+@media (max-height: 850px) {
+    .timetable-page {
+        height: calc(100vh - 92px);
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .timetable-page .institution-heading h1 {
+        font-size: 22px;
+    }
+
+    .timetable-page .institution-heading p {
+        font-size: 15px;
+    }
+
+    .timetable-page .timetable-title {
+        height: 28px !important;
+        min-height: 28px !important;
+        margin-top: 4px !important;
+    }
+
+    .timetable-page .timetable-title span {
+        font-size: 21px;
+    }
+
+    .timetable-page .programme-row {
+        height: 28px !important;
+        min-height: 28px !important;
+    }
+
+    .timetable-page .lecture-slots-label {
+        height: 19px;
+    }
+
+    .timetable-page .manual-slots-table thead tr,
+    .timetable-page .manual-slots-table thead th {
+        height: 22px !important;
+    }
+
+    .timetable-page .manual-slots-table tbody tr:not(.saturday-header),
+    .timetable-page .manual-slots-table tbody tr:not(.saturday-header) td,
+    .timetable-page .manual-slots-table .day-cell,
+    .timetable-page .manual-slots-table .timetable-cell {
+        height: 37px !important;
+    }
+
+    .timetable-page .manual-slots-table .timetable-slot {
+        min-height: 35px !important;
+        height: 35px !important;
+    }
+
+    .timetable-page .manual-slots-table tr:last-child,
+    .timetable-page .manual-slots-table tr:last-child td {
+        height: 34px !important;
+    }
+
+    .timetable-page .manual-slots-table tr:last-child .timetable-slot {
+        min-height: 32px !important;
+        height: 32px !important;
+    }
+
+    .timetable-page .subject-table th {
+        height: 20px !important;
+    }
+
+    .timetable-page .subject-table td {
+        height: 18px !important;
+        padding: 1px 6px !important;
+        font-size: 10px !important;
+    }
+}
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const subjectCards =
+        document.querySelectorAll(".subject-list-card");
+
+    const timetableCells =
+        document.querySelectorAll(".timetable-cell");
+
+
+    /* ===================================================== */
+    /* DRAG START */
+    /* ===================================================== */
+
+    subjectCards.forEach(function (card) {
+
+        card.addEventListener("dragstart", function (event) {
+
+            event.dataTransfer.effectAllowed = "copy";
+
+            event.dataTransfer.setData(
+                "subject-id",
+                this.dataset.subjectId
+            );
+
+            event.dataTransfer.setData(
+                "subject-name",
+                this.dataset.subjectName
+            );
+
+            this.classList.add("dragging");
+
+        });
+
+
+        card.addEventListener("dragend", function () {
+
+            this.classList.remove("dragging");
+
+        });
+
+    });
+
+
+
+    /* ===================================================== */
+    /* DRAG OVER */
+    /* ===================================================== */
+
+    timetableCells.forEach(function (cell) {
+
+        cell.addEventListener("dragover", function (event) {
+
+            event.preventDefault();
+
+            event.dataTransfer.dropEffect = "copy";
+
+            this.classList.add("drag-over");
+
+        });
+
+
+        /* ================================================= */
+        /* DRAG LEAVE */
+        /* ================================================= */
+
+        cell.addEventListener("dragleave", function () {
+
+            this.classList.remove("drag-over");
+
+        });
+
+
+        /* ================================================= */
+        /* DROP */
+        /* ================================================= */
+
+        cell.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+
+            this.classList.remove("drag-over");
+
+
+            const subjectId =
+                event.dataTransfer.getData("subject-id");
+
+            const subjectName =
+                event.dataTransfer.getData("subject-name");
+
+
+            if (!subjectId || !subjectName) {
+                return;
+            }
+
+
+            const slot =
+                this.querySelector(".timetable-slot");
+
+
+            /* ============================================= */
+            /* UPDATE SLOT */
+            /* ============================================= */
+
+            slot.classList.add("filled");
+
+
+            slot.classList.remove(
+                "border-dashed",
+                "border-slate-200",
+                "bg-slate-50",
+                "text-slate-400"
+            );
+
+
+            slot.innerHTML = `
+
+                <div class="text-center">
+
+                    <p class="
+                        font-bold
+                        text-sm
+                        text-apeejay-blue
+                        leading-tight
+                    ">
+                        ${subjectName}
+                    </p>
+
+                    <p class="
+                        text-[11px]
+                        text-slate-500
+                        mt-2
+                    ">
+                        ${this.dataset.period}
+                    </p>
+
+                </div>
+
+            `;
+
+
+            /* ============================================= */
+            /* STORE SUBJECT ID */
+            /* ============================================= */
+
+            this.dataset.subjectId = subjectId;
+
+        });
+
+    });
+
+
+
+    /* ===================================================== */
+    /* SAVE TIMETABLE */
+    /* ===================================================== */
+
+    const saveButton =
+        document.getElementById("save-timetable");
+
+
+    if (!saveButton) {
+        return;
+    }
+
+
+    saveButton.addEventListener(
+        "click",
+        async function () {
+
+
+            const assignedCells =
+                document.querySelectorAll(
+                    ".timetable-cell[data-subject-id]"
+                );
+
+
+            /* ============================================= */
+            /* VALIDATION */
+            /* ============================================= */
+
+            if (assignedCells.length === 0) {
+
+                alert(
+                    "Please assign at least one subject to the timetable."
+                );
+
+                return;
+
+            }
+
+
+            /* ============================================= */
+            /* CREATE DATA */
+            /* ============================================= */
+
+            const timetableData = [];
+
+
+            assignedCells.forEach(function (cell) {
+
+                timetableData.push({
+
+                    day:
+                        cell.dataset.day,
+
+                    period:
+                        cell.dataset.period,
+
+                    subject:
+                        cell.dataset.subjectId
+
+                });
+
+            });
+
+
+            const data = {
+
+                class_id:
+                    "{{ academic_class.id }}",
+
+                name:
+                    "{{ academic_class.name }} Timetable",
+
+                entries:
+                    timetableData
+
+            };
+
+
+            /* ============================================= */
+            /* SEND TO DJANGO */
+            /* ============================================= */
+
+            try {
+
+                saveButton.disabled = true;
+
+                saveButton.innerText =
+                    "Saving...";
+
+
+                const response =
+                    await fetch(
+                        "{% url 'save_timetable' %}",
+                        {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "X-CSRFToken":
+                                    getCookie("csrftoken")
+
+                            },
+
+                            body:
+                                JSON.stringify(data)
+
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                /* ========================================= */
+                /* SUCCESS */
+                /* ========================================= */
+
+                if (result.success) {
+
+                    alert(
+                        "Timetable saved successfully!"
+                    );
+
+
+                    window.location.href =
+                        "{% url 'timetables' %}";
+
+                }
+
+                else {
+
+                    alert(
+                        "Error: " +
+                        result.message
+                    );
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "Something went wrong while saving the timetable."
+                );
+
+            }
+
+            finally {
+
+                saveButton.disabled = false;
+
+                saveButton.innerText =
+                    "Save Timetable";
+
+            }
+
+        }
+    );
+
+
+
+    /* ===================================================== */
+    /* CSRF COOKIE */
+    /* ===================================================== */
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+
+        if (
+            document.cookie &&
+            document.cookie !== ""
+        ) {
+
+            const cookies =
+                document.cookie.split(";");
+
+
+            for (
+                let i = 0;
+                i < cookies.length;
+                i++
+            ) {
+
+                const cookie =
+                    cookies[i].trim();
+
+
+                if (
+                    cookie.substring(
+                        0,
+                        name.length + 1
+                    ) ===
+                    (
+                        name + "="
+                    )
+                ) {
+
+                    cookieValue =
+                        decodeURIComponent(
+                            cookie.substring(
+                                name.length + 1
+                            )
+                        );
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+
+        return cookieValue;
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

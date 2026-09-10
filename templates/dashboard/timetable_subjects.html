@@ -1,0 +1,674 @@
+{% extends "base_main.html" %}
+
+{% block title %}
+Create Timetable | Timetable Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="mb-8">
+
+        <a
+            href="{% url 'timetables' %}"
+            class="text-sm text-apeejay-blue hover:underline"
+        >
+            ← Back to Timetables
+        </a>
+
+        <h1 class="text-3xl font-bold text-apeejay-blue mt-4">
+            Create Timetable
+        </h1>
+
+        <p class="text-slate-500 mt-1">
+            Select the academic class and subjects for this timetable.
+        </p>
+
+    </div>
+
+
+    <!-- ================= GENERATION MODE ================= -->
+
+    <div class="mb-6">
+
+        {% if mode == "manual" %}
+
+            <div class="p-4 rounded-xl bg-orange-50 border border-orange-100">
+
+                <p class="font-semibold text-apeejay-orange">
+                    Manual Generation
+                </p>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    You will manually assign subjects, teachers and rooms
+                    to the fixed lecture periods.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+
+                <p class="font-semibold text-apeejay-blue">
+                    Automatic Generation
+                </p>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    The system will automatically generate the timetable
+                    using the available teachers, rooms, labs, subjects
+                    and scheduling constraints.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= MAIN CARD ================= -->
+
+    
+<!-- ================= FORM ================= -->
+
+<form
+    method="POST"
+    action="{% url 'new_timetable' %}?mode={{ mode }}"
+    id="timetableForm"
+>
+
+    {% csrf_token %}
+
+    <!-- Send selected academic class -->
+    <input
+        type="hidden"
+        name="academic_class"
+        value="{{ academic_class.id }}"
+    >
+
+
+    <!-- ================= MAIN CARD ================= -->
+
+    <div
+        class="
+            bg-white
+            rounded-2xl
+            border
+            border-blue-100
+            shadow-sm
+            p-6
+        "
+    >
+
+
+        <!-- ================= STEP 1 ================= -->
+
+        <div>
+
+            <!-- STEP NUMBER -->
+
+            <div class="flex justify-center mb-5">
+
+                <div
+                    class="
+                        w-14
+                        h-14
+                        rounded-full
+                        bg-blue-50
+                        text-apeejay-blue
+                        flex
+                        items-center
+                        justify-center
+                        text-xl
+                        font-semibold
+                    "
+                >
+                    1
+                </div>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <div class="text-center mb-6">
+
+                <h2 class="text-2xl font-bold text-slate-900">
+                    Academic Class
+                </h2>
+
+                <p class="text-slate-500 mt-1">
+                    Select the class for which you want to create the timetable.
+                </p>
+
+            </div>
+
+
+            <!-- SELECTED CLASS -->
+
+            <div
+                class="
+                    border
+                    border-blue-200
+                    rounded-2xl
+                    bg-blue-50
+                    p-6
+                "
+            >
+
+                <div class="flex items-center justify-between">
+
+                    <div>
+
+                        <h3
+                            class="
+                                text-2xl
+                                font-bold
+                                text-apeejay-blue
+                            "
+                        >
+                            {{ academic_class.name }}
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            {{ academic_class.student_count }} students
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="
+                            flex
+                            items-center
+                            gap-2
+                            text-green-600
+                            font-semibold
+                        "
+                    >
+
+                        <span
+                            class="
+                                w-8
+                                h-8
+                                rounded-full
+                                bg-green-100
+                                flex
+                                items-center
+                                justify-center
+                                text-lg
+                            "
+                        >
+                            ✓
+                        </span>
+
+                        Selected
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIVIDER -->
+
+        <div class="border-t border-slate-100 my-10"></div>
+
+
+        <!-- ================= STEP 2 ================= -->
+
+        <div>
+
+            <!-- STEP NUMBER -->
+
+            <div class="flex justify-center mb-5">
+
+                <div
+                    class="
+                        w-14
+                        h-14
+                        rounded-full
+                        bg-orange-50
+                        text-apeejay-orange
+                        flex
+                        items-center
+                        justify-center
+                        text-xl
+                        font-semibold
+                    "
+                >
+                    2
+                </div>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <div class="text-center mb-8">
+
+                <h2 class="text-2xl font-bold text-slate-900">
+                    Select Subjects
+                </h2>
+
+                <p class="text-slate-500 mt-1">
+                    Select the subjects you want to include in this timetable.
+                </p>
+
+            </div>
+
+
+            <!-- ================= SUBJECT CARDS ================= -->
+
+            {% if subjects %}
+
+                <div
+                    class="
+                        grid
+                        grid-cols-1
+                        md:grid-cols-2
+                        lg:grid-cols-3
+                        gap-5
+                    "
+                >
+
+                    {% for subject in subjects %}
+
+                        <label
+                            class="
+                                subject-card
+                                cursor-pointer
+                                block
+                            "
+                        >
+
+                            <!-- HIDDEN CHECKBOX -->
+
+                            <input
+                                type="checkbox"
+                                name="subjects"
+                                value="{{ subject.id }}"
+                                class="subject-checkbox hidden"
+                            >
+
+
+                            <!-- CARD -->
+
+                            <div
+                                class="
+                                    subject-inner
+                                    relative
+                                    border
+                                    border-slate-200
+                                    rounded-2xl
+                                    bg-white
+                                    p-5
+                                    transition-all
+                                    duration-200
+                                    hover:border-apeejay-blue
+                                    hover:shadow-md
+                                "
+                            >
+
+                                <!-- CHECK ICON -->
+
+                                <div
+                                    class="
+                                        check-circle
+                                        absolute
+                                        top-4
+                                        right-4
+                                        w-7
+                                        h-7
+                                        rounded-full
+                                        border-2
+                                        border-slate-300
+                                        flex
+                                        items-center
+                                        justify-center
+                                        transition
+                                    "
+                                >
+
+                                    <span
+                                        class="
+                                            check-mark
+                                            hidden
+                                            text-white
+                                            text-sm
+                                            font-bold
+                                        "
+                                    >
+                                        ✓
+                                    </span>
+
+                                </div>
+
+
+                                <!-- SUBJECT -->
+
+                                <div class="pr-8">
+
+                                    <h3
+                                        class="
+                                            text-lg
+                                            font-bold
+                                            text-slate-900
+                                        "
+                                    >
+                                        {{ subject.name }}
+                                    </h3>
+
+
+                                    {% if subject.code %}
+
+                                        <p
+                                            class="
+                                                text-sm
+                                                text-slate-500
+                                                mt-1
+                                            "
+                                        >
+                                            {{ subject.code }}
+                                        </p>
+
+                                    {% endif %}
+
+
+                                    {% if subject.teacher %}
+
+                                        <p
+                                            class="
+                                                text-xs
+                                                text-slate-400
+                                                mt-3
+                                            "
+                                        >
+                                            Teacher:
+                                            {{ subject.teacher.name }}
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- ================= SELECTED COUNT ================= -->
+
+                <div
+                    class="
+                        flex
+                        items-center
+                        justify-between
+                        mt-8
+                        p-4
+                        rounded-xl
+                        bg-slate-50
+                        border
+                        border-slate-100
+                    "
+                >
+
+                    <div>
+
+                        <p class="text-sm text-slate-500">
+                            Subjects selected
+                        </p>
+
+                        <p
+                            id="selected-count"
+                            class="
+                                text-xl
+                                font-bold
+                                text-apeejay-blue
+                            "
+                        >
+                            0
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        name="continue"
+                        value="1"
+                        class="
+                            px-6
+                            py-3
+                            rounded-xl
+                            bg-apeejay-blue
+                            text-white
+                            font-semibold
+                            hover:opacity-90
+                            transition
+                        "
+                    >
+                        Continue →
+                    </button>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- NO SUBJECTS IN DATABASE -->
+
+                <div
+                    class="
+                        text-center
+                        py-12
+                        bg-slate-50
+                        rounded-2xl
+                        border
+                        border-slate-100
+                    "
+                >
+
+                    <div
+                        class="
+                            w-14
+                            h-14
+                            mx-auto
+                            rounded-full
+                            bg-orange-50
+                            text-apeejay-orange
+                            flex
+                            items-center
+                            justify-center
+                            text-xl
+                        "
+                    >
+                        !
+                    </div>
+
+                    <h3
+                        class="
+                            text-lg
+                            font-semibold
+                            text-slate-800
+                            mt-4
+                        "
+                    >
+                        No Subjects Found
+                    </h3>
+
+                    <p class="text-slate-500 mt-1">
+                        Please add subjects from the Subjects section.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+const checkboxes =
+    document.querySelectorAll(".subject-checkbox");
+
+const selectedCount =
+    document.getElementById("selected-count");
+
+const timetableForm =
+    document.getElementById("timetableForm");
+
+const continueButton =
+    document.getElementById("continueButton");
+
+
+
+checkboxes.forEach(function(checkbox) {
+
+    checkbox.addEventListener("change", function() {
+
+        const card =
+            this.closest(".subject-card");
+
+        const inner =
+            card.querySelector(".subject-inner");
+
+        const circle =
+            card.querySelector(".check-circle");
+
+        const mark =
+            card.querySelector(".check-mark");
+
+
+        if (this.checked) {
+
+            inner.classList.remove(
+                "border-slate-200",
+                "bg-white"
+            );
+
+            inner.classList.add(
+                "border-apeejay-blue",
+                "bg-blue-50"
+            );
+
+
+            circle.classList.remove(
+                "border-slate-300"
+            );
+
+            circle.classList.add(
+                "bg-apeejay-blue",
+                "border-apeejay-blue"
+            );
+
+
+            mark.classList.remove(
+                "hidden"
+            );
+
+        }
+
+        else {
+
+            inner.classList.remove(
+                "border-apeejay-blue",
+                "bg-blue-50"
+            );
+
+            inner.classList.add(
+                "border-slate-200",
+                "bg-white"
+            );
+
+
+            circle.classList.remove(
+                "bg-apeejay-blue",
+                "border-apeejay-blue"
+            );
+
+            circle.classList.add(
+                "border-slate-300"
+            );
+
+
+            mark.classList.add(
+                "hidden"
+            );
+
+        }
+
+
+        updateSelectedCount();
+
+    });
+
+});
+
+
+function updateSelectedCount() {
+
+    const count =
+        document.querySelectorAll(
+            ".subject-checkbox:checked"
+        ).length;
+
+    if (selectedCount) {
+
+        selectedCount.textContent = count;
+
+    }
+
+}
+
+if (timetableForm) {
+
+    timetableForm.addEventListener(
+        "submit",
+        function(event) {
+
+            const selectedSubjects =
+                document.querySelectorAll(
+                    ".subject-checkbox:checked"
+                );
+
+            if (selectedSubjects.length === 0) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select at least one subject."
+                );
+
+                return;
+            }
+
+            continueButton.disabled = true;
+
+            continueButton.innerHTML =
+                "Loading...";
+        }
+    );
+
+}
+
+</script>
+
+{% endblock %}

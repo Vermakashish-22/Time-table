@@ -1,339 +1,454 @@
 {% extends "base_main.html" %}
 
+{% block title %}
+Timetables | Timetable Management System
+{% endblock %}
+
 {% block content %}
 
-<div class="min-h-screen bg-slate-50 px-8 py-10">
+<div class="max-w-7xl mx-auto">
 
+    <!-- ===================================================== -->
     <!-- HEADER -->
-    <div class="flex items-start justify-between mb-8">
+    <!-- ===================================================== -->
+
+    <div class="flex flex-col sm:flex-row
+                sm:items-center
+                sm:justify-between
+                gap-4
+                mb-8">
 
         <div>
-            <h1 class="text-4xl font-bold text-slate-900">
+            <h1 class="text-3xl font-bold text-apeejay-blue">
                 Timetables
             </h1>
 
-            <p class="text-lg text-slate-500 mt-1">
+            <p class="text-slate-500 mt-1">
                 Manage all timetables for your institution
             </p>
         </div>
 
-        <a
-            href="#"
-            class="flex items-center gap-2
-                   bg-indigo-600 hover:bg-indigo-700
-                   text-white font-semibold
-                   px-6 py-3 rounded-xl
-                   transition"
+        <!-- NEW TIMETABLE -->
+        <button
+            type="button"
+            onclick="openGenerationModal()"
+            class="
+                inline-flex
+                items-center
+                justify-center
+                gap-2
+                px-6
+                py-3
+                rounded-xl
+                bg-apeejay-blue
+                text-white
+                font-semibold
+                shadow-sm
+                hover:opacity-90
+                transition
+            "
         >
             <span class="text-xl">+</span>
             New Timetable
-        </a>
+        </button>
 
     </div>
 
 
+    <!-- ===================================================== -->
     <!-- ORGANISATION DATA -->
+    <!-- ===================================================== -->
+
     <div
-        class="bg-indigo-50 border border-indigo-100
-               rounded-2xl overflow-hidden mb-8"
+        class="
+            bg-blue-50
+            border
+            border-blue-100
+            rounded-2xl
+            overflow-hidden
+            mb-6
+        "
     >
 
-        <div class="px-6 py-5">
+        <div class="p-6">
 
-            <h2 class="text-lg font-semibold text-indigo-900">
-                Your organisation data is shared across all timetables
-            </h2>
+            <div class="flex items-start gap-3">
 
-            {% if setup_complete %}
+                <div
+                    class="
+                        w-10
+                        h-10
+                        rounded-full
+                        bg-white
+                        flex
+                        items-center
+                        justify-center
+                        text-apeejay-blue
+                        flex-shrink-0
+                    "
+                >
+                    ℹ
+                </div>
 
-                <p class="text-sm text-green-600 mt-1">
-                    All required data is ready. You can create a timetable.
-                </p>
+                <div>
 
-            {% else %}
+                    <h2
+                        class="
+                            text-lg
+                            font-semibold
+                            text-apeejay-blue
+                        "
+                    >
+                        Your organisation data is shared across all timetables
+                    </h2>
 
-                <p class="text-sm text-indigo-600 mt-1">
-                    Some data is missing - set it up before creating timetables
-                </p>
+                    {% if setup_complete %}
 
-            {% endif %}
+                        <p class="text-sm text-green-600 mt-1">
+                            Your basic timetable data is ready.
+                        </p>
 
-        </div>
+                    {% else %}
+
+                        <p class="text-sm text-orange-600 mt-1">
+                            Some data is missing - set it up before creating timetables.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
 
 
-        <!-- DATA CARDS -->
-        <!-- SETUP CARDS -->
+            <!-- STATUS GRID -->
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            <div
+                class="
+                    grid
+                    grid-cols-1
+                    sm:grid-cols-2
+                    xl:grid-cols-4
+                    mt-6
+                    border
+                    border-blue-100
+                    rounded-xl
+                    overflow-hidden
+                    bg-white
+                "
+            >
 
-    <!-- TEACHERS -->
-    <a href="{% url 'teachers' %}"
-       class="group block border-r border-indigo-200 bg-indigo-50/40 hover:bg-indigo-100 transition duration-200 cursor-pointer">
+                <!-- TEACHERS -->
 
-        <div class="p-7">
-
-            <div class="flex items-center justify-between">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="text-indigo-600 text-2xl">
-                        ♧
-                    </div>
+                <a
+                    href="{% url 'teachers' %}"
+                    class="
+                        p-6
+                        flex
+                        items-center
+                        justify-between
+                        hover:bg-blue-50
+                        transition
+                        border-b
+                        sm:border-r
+                        xl:border-b-0
+                        border-blue-100
+                    "
+                >
 
                     <div>
-                        <h3 class="text-xl font-semibold text-slate-900">
+
+                        <p class="text-lg font-semibold text-slate-800">
                             Teachers
-                        </h3>
-
-                        <p class="mt-1 text-slate-400">
-                            Teachers & admin members
                         </p>
+
+                        <p class="text-sm text-slate-400 mt-1">
+                            {{ teacher_count }} teachers
+                        </p>
+
                     </div>
 
-                </div>
+                    <span class="text-slate-300 text-xl">
+                        →
+                    </span>
 
-                <span class="text-2xl text-slate-300 group-hover:text-indigo-500 transition">
-                    ›
-                </span>
-
-            </div>
-
-        </div>
-
-    </a>
+                </a>
 
 
-    <!-- CLASSES -->
-    <a href="{% url 'rooms' %}"
-       class="group block border-r border-indigo-200 bg-orange-50/50 hover:bg-orange-100 transition duration-200 cursor-pointer">
+                <!-- CLASSES -->
 
-        <div class="p-7">
-
-            <div class="flex items-center justify-between">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="text-orange-500 text-2xl">
-                        ▦
-                    </div>
+                <a
+                    href="{% url 'students' %}"
+                    class="
+                        p-6
+                        flex
+                        items-center
+                        justify-between
+                        hover:bg-blue-50
+                        transition
+                        border-b
+                        xl:border-b-0
+                        xl:border-r
+                        border-blue-100
+                    "
+                >
 
                     <div>
-                        <h3 class="text-xl font-semibold text-slate-900">
+
+                        <p class="text-lg font-semibold text-slate-800">
+                            Classes
+                        </p>
+
+                        <p class="text-sm text-slate-400 mt-1">
+                            {{ class_count }} classes
+                        </p>
+
+                    </div>
+
+                    <span class="text-slate-300 text-xl">
+                        →
+                    </span>
+
+                </a>
+
+
+                <!-- SUBJECTS -->
+
+                <a
+                    href="{% url 'subjects' %}"
+                    class="
+                        p-6
+                        flex
+                        items-center
+                        justify-between
+                        hover:bg-blue-50
+                        transition
+                        border-b
+                        sm:border-b-0
+                        sm:border-r
+                        xl:border-r
+                        border-blue-100
+                    "
+                >
+
+                    <div>
+
+                        <p class="text-lg font-semibold text-slate-800">
+                            Subjects
+                        </p>
+
+                        <p class="text-sm text-slate-400 mt-1">
+                            {{ subject_count }} subjects
+                        </p>
+
+                    </div>
+
+                    <span class="text-slate-300 text-xl">
+                        →
+                    </span>
+
+                </a>
+
+
+                <!-- ROOMS -->
+
+                <a
+                    href="{% url 'rooms' %}"
+                    class="
+                        p-6
+                        flex
+                        items-center
+                        justify-between
+                        hover:bg-blue-50
+                        transition
+                    "
+                >
+
+                    <div>
+
+                        <p class="text-lg font-semibold text-slate-800">
                             Rooms
-                        </h3>
-
-                        <p class="mt-1 text-slate-400">
-                            Class rooms
                         </p>
+
+                        <p class="text-sm text-slate-400 mt-1">
+                            {{ room_count }} rooms
+                        </p>
+
                     </div>
 
-                </div>
+                    <span class="text-slate-300 text-xl">
+                        →
+                    </span>
 
-                <span class="text-2xl text-slate-300 group-hover:text-orange-500 transition">
-                    ›
-                </span>
+                </a>
 
             </div>
 
         </div>
 
-    </a>
+    </div>
 
 
-    <!-- SUBJECTS -->
-    <a href="{% url 'subjects' %}"
-       class="group block border-r border-indigo-200 bg-orange-50/50 hover:bg-orange-100 transition duration-200 cursor-pointer">
+    <!-- ===================================================== -->
+    <!-- EXISTING TIMETABLES -->
+    <!-- ===================================================== -->
 
-        <div class="p-7">
-
-            <div class="flex items-center justify-between">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="text-orange-500 text-2xl">
-                        ▤
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl font-semibold text-slate-900">
-                            Subjects
-                        </h3>
-
-                        <p class="mt-1 text-slate-400">
-                            Subjects
-                        </p>
-                    </div>
-
-                </div>
-
-                <span class="text-2xl text-slate-300 group-hover:text-orange-500 transition">
-                    ›
-                </span>
-
-            </div>
-
-        </div>
-
-    </a>
-
-
-    <!-- ROOMS -->
-    <a href="{% url 'labs' %}"
-       class="group block bg-blue-50/50 hover:bg-blue-100 transition duration-200 cursor-pointer">
-
-        <div class="p-7">
-
-            <div class="flex items-center justify-between">
-
-                <div class="flex items-center gap-4">
-
-                    <div class="text-emerald-500 text-2xl">
-                        ▥
-                    </div>
-
-                    <div>
-                        <h3 class="text-xl font-semibold text-slate-900">
-                            Labs
-                            <span class="text-sm font-normal text-slate-400">
-                                (optional)
-                            </span>
-                        </h3>
-
-                        <p class="mt-1 text-slate-400">
-                            labs
-                        </p>
-                    </div>
-
-                </div>
-
-                <span class="text-2xl text-slate-300 group-hover:text-emerald-500 transition">
-                    ›
-                </span>
-
-            </div>
-
-        </div>
-
-    </a>
-
-</div>
-
-
-    <!-- TIMETABLE SECTION -->
     <div
-        class="bg-white border border-slate-200
-               rounded-2xl min-h-[420px]"
+        class="
+            bg-white
+            border
+            border-blue-100
+            rounded-2xl
+            shadow-sm
+            overflow-hidden
+        "
     >
 
         {% if timetable_list %}
 
-            <!-- EXISTING TIMETABLES -->
+            <div class="p-6 border-b border-slate-100">
 
-            <div class="p-6">
-
-                <h2 class="text-xl font-semibold text-slate-900 mb-5">
+                <h2 class="text-xl font-semibold text-slate-800">
                     Your Timetables
                 </h2>
 
-
-                <div class="space-y-3">
-
-                    {% for timetable in timetable_list %}
-
-                        <div
-                            class="flex items-center justify-between
-                                   border border-slate-200
-                                   rounded-xl px-6 py-4
-                                   hover:bg-slate-50"
-                        >
-
-                            <div>
-
-                                <h3
-                                    class="font-semibold
-                                           text-slate-900"
-                                >
-                                    {{ timetable.name }}
-                                </h3>
-
-                                <p class="text-sm text-slate-400">
-                                    Academic Session:
-                                    {{ timetable.academic_session }}
-                                </p>
-
-                            </div>
-
-                            <span class="text-sm text-slate-400">
-                                {{ timetable.created_at|date:"d M Y" }}
-                            </span>
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
+                <p class="text-sm text-slate-500 mt-1">
+                    Previously generated timetables
+                </p>
 
             </div>
 
+
+            <div class="divide-y divide-slate-100">
+
+                {% for timetable in timetable_list %}
+
+                    <div
+                        class="
+                            p-6
+                            flex
+                            flex-col
+                            sm:flex-row
+                            sm:items-center
+                            sm:justify-between
+                            gap-4
+                            hover:bg-slate-50
+                            transition
+                        "
+                    >
+
+                        <div>
+
+                            <h3 class="font-semibold text-slate-800">
+                                {{ timetable.name }}
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-1">
+
+                                {% if timetable.academic_class %}
+                                    {{ timetable.academic_class.name }}
+                                {% endif %}
+
+                                ·
+                                {{ timetable.academic_session }}
+
+                            </p>
+
+                        </div>
+
+                        <div class="text-sm text-slate-400">
+                            {{ timetable.created_at|date:"d M Y" }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
 
         {% else %}
 
             <!-- EMPTY STATE -->
 
-            <div
-                class="flex flex-col
-                       items-center justify-center
-                       text-center
-                       min-h-[420px]
-                       px-6"
-            >
-
-                <!-- CALENDAR ICON -->
+            <div class="text-center px-6 py-20">
 
                 <div
-                    class="w-20 h-20
-                           rounded-full
-                           bg-slate-100
-                           flex items-center
-                           justify-center
-                           mb-6"
+                    class="
+                        w-20
+                        h-20
+                        rounded-full
+                        bg-slate-100
+                        flex
+                        items-center
+                        justify-center
+                        mx-auto
+                        mb-5
+                    "
                 >
+                    <svg
+                        class="w-9 h-9 text-slate-400"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                    >
+                        <rect
+                            x="3"
+                            y="4"
+                            width="18"
+                            height="17"
+                            rx="2"
+                        />
 
-                    <span class="text-4xl text-slate-400">
-                        ▦
-                    </span>
-
+                        <path
+                            stroke-linecap="round"
+                            d="M8 2v4M16 2v4M3 9h18"
+                        />
+                    </svg>
                 </div>
 
 
-                <h2
-                    class="text-2xl font-semibold
-                           text-slate-900"
+                <h3
+                    class="
+                        text-2xl
+                        font-semibold
+                        text-slate-800
+                    "
                 >
                     No timetables yet
-                </h2>
+                </h3>
 
 
                 <p
-                    class="text-lg text-slate-500
-                           mt-2 max-w-md"
+                    class="
+                        text-slate-500
+                        mt-2
+                        max-w-md
+                        mx-auto
+                    "
                 >
-                    Create your first timetable to get started with
-                    TimetableMaster.
+                    Create your first timetable using manual
+                    or automatic generation.
                 </p>
 
 
-                <a
-                    href="#"
-                    class="mt-7
-                           flex items-center gap-2
-                           bg-indigo-600
-                           hover:bg-indigo-700
-                           text-white
-                           font-semibold
-                           px-6 py-3
-                           rounded-xl
-                           transition"
+                <button
+                    type="button"
+                    onclick="openGenerationModal()"
+                    class="
+                        inline-flex
+                        items-center
+                        gap-2
+                        mt-6
+                        px-6
+                        py-3
+                        rounded-xl
+                        bg-apeejay-blue
+                        text-white
+                        font-semibold
+                        hover:opacity-90
+                        transition
+                    "
                 >
 
                     <span class="text-xl">
@@ -342,7 +457,7 @@
 
                     Create First Timetable
 
-                </a>
+                </button>
 
             </div>
 
@@ -351,5 +466,372 @@
     </div>
 
 </div>
+
+
+<!-- ========================================================= -->
+<!-- GENERATION MODE MODAL -->
+<!-- ========================================================= -->
+
+<div
+    id="generationModal"
+    class="
+        fixed
+        inset-0
+        z-50
+        hidden
+        items-center
+        justify-center
+        bg-slate-900/50
+        px-4
+    "
+>
+
+    <div
+        class="
+            bg-white
+            w-full
+            max-w-3xl
+            rounded-2xl
+            shadow-2xl
+            overflow-hidden
+        "
+    >
+
+        <!-- MODAL HEADER -->
+
+        <div
+            class="
+                px-6
+                py-5
+                border-b
+                border-slate-100
+                flex
+                items-center
+                justify-between
+            "
+        >
+
+            <div>
+
+                <h2
+                    class="
+                        text-xl
+                        font-bold
+                        text-slate-900
+                    "
+                >
+                    Create New Timetable
+                </h2>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Choose how you want to generate your timetable.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="closeGenerationModal()"
+                class="
+                    text-slate-400
+                    hover:text-slate-700
+                    text-2xl
+                "
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- OPTIONS -->
+
+        <div class="p-6">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <!-- MANUAL -->
+
+                <a
+                    href="{% url 'select_class' %}?mode=manual"
+                    onclick="return selectMode(event, 'manual')"
+                    class="
+                        group
+                        border
+                        border-slate-200
+                        rounded-2xl
+                        p-6
+                        hover:border-apeejay-blue
+                        hover:shadow-md
+                        transition
+                    "
+                >
+
+                    <div
+                        class="
+                            w-12
+                            h-12
+                            rounded-xl
+                            bg-orange-50
+                            text-apeejay-orange
+                            flex
+                            items-center
+                            justify-center
+                            mb-5
+                        "
+                    >
+
+                        <svg
+                            class="w-6 h-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M15.232 5.232l3.536 3.536M4 20h4l10.5-10.5a2.121 2.121 0 00-3-3L5 17v3z"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                    <h3
+                        class="
+                            text-xl
+                            font-bold
+                            text-slate-900
+                        "
+                    >
+                        Manual Generation
+                    </h3>
+
+                    <p
+                        class="
+                            text-sm
+                            text-slate-500
+                            mt-2
+                            leading-6
+                        "
+                    >
+                        Create the timetable yourself by
+                        selecting subjects, teachers and rooms
+                        for each fixed lecture period.
+                    </p>
+
+
+                    <div
+                        class="
+                            mt-5
+                            text-sm
+                            font-semibold
+                            text-apeejay-blue
+                        "
+                    >
+                        Start Manual →
+                    </div>
+
+                </a>
+
+
+                <!-- AUTOMATIC -->
+
+                <a
+                    href="{% url 'select_class' %}?mode=automatic"
+                    onclick="return selectMode(event, 'automatic')"
+                    class="
+                        group
+                        border
+                        border-blue-200
+                        bg-blue-50/40
+                        rounded-2xl
+                        p-6
+                        hover:border-apeejay-blue
+                        hover:shadow-md
+                        transition
+                    "
+                >
+
+                    <div
+                        class="
+                            w-12
+                            h-12
+                            rounded-xl
+                            bg-blue-100
+                            text-apeejay-blue
+                            flex
+                            items-center
+                            justify-center
+                            mb-5
+                        "
+                    >
+
+                        <svg
+                            class="w-6 h-6"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <h3
+                        class="
+                            text-xl
+                            font-bold
+                            text-slate-900
+                        "
+                    >
+                        Automatic Generation
+                    </h3>
+
+
+                    <p
+                        class="
+                            text-sm
+                            text-slate-500
+                            mt-2
+                            leading-6
+                        "
+                    >
+                        Automatically generate a timetable
+                        using teachers, subjects, rooms, labs,
+                        lecture loads and scheduling constraints.
+                    </p>
+
+
+                    <div
+                        class="
+                            mt-5
+                            text-sm
+                            font-semibold
+                            text-apeejay-blue
+                        "
+                    >
+                        Generate Automatically →
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- INFORMATION -->
+
+            <div
+                class="
+                    mt-6
+                    p-4
+                    rounded-xl
+                    bg-slate-50
+                    border
+                    border-slate-100
+                "
+            >
+
+                <p class="text-sm text-slate-600">
+
+                    <span class="font-semibold">
+                        Next step:
+                    </span>
+
+                    Select the academic class and then choose
+                    the subjects that belong to that class.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================================= -->
+
+<script>
+
+function openGenerationModal() {
+
+    const modal =
+        document.getElementById("generationModal");
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+
+}
+
+
+function closeGenerationModal() {
+
+    const modal =
+        document.getElementById("generationModal");
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+
+}
+
+
+function selectMode(event, mode) {
+
+    event.preventDefault();
+
+    window.location.href =
+        "{% url 'select_class' %}".replace(
+            "/0/",
+            "/0/"
+        ) +
+        "?mode=" +
+        mode;
+
+    return false;
+}
+
+
+document
+    .getElementById("generationModal")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                event.target === this
+            ) {
+                closeGenerationModal();
+            }
+
+        }
+    );
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+            closeGenerationModal();
+        }
+
+    }
+);
+
+</script>
 
 {% endblock %}
